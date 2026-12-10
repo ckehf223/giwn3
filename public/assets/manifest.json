@@ -1,0 +1,496 @@
+{
+  "source": "https://giwn3.imweb.me",
+  "capturedOn": "2026-12-10",
+  "assets": [
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261206/c0182ebdf1963.jpg",
+      "path": "/assets/home-desktop-1.jpg",
+      "bytes": 190103,
+      "sha256": "6a9f393ae2b3554e744c97fad5364d2776620d606d53337dca18bcd1467d8788",
+      "contentType": "image/jpeg; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261206/9f9e87b8a61a6.png",
+      "path": "/assets/home-desktop-2.png",
+      "bytes": 2090645,
+      "sha256": "4febf1ff5a27119779637e9c462185a3503a65d151ed51d1e9e4cb5ea629268a",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261206/9ef55d6836595.png",
+      "path": "/assets/home-desktop-3.png",
+      "bytes": 2146775,
+      "sha256": "1e0407b9bde0125fd2f76b3a76afa3459f155309a80b2aa05700deb1529f6120",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261210/091c5689577e3.png",
+      "path": "/assets/home-mobile-1.png",
+      "bytes": 3426243,
+      "sha256": "e5c281fed886000e47a508067630cc246edbaf10f7b7fabcd242376b73c51453",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261210/f16774e973dfe.png",
+      "path": "/assets/home-mobile-2.png",
+      "bytes": 2799419,
+      "sha256": "271d33092b2ebb84e856363421bbff67c4a5205f6d85a0797fa340ff67b93bd7",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261210/0be83bc6a0db1.png",
+      "path": "/assets/home-mobile-3.png",
+      "bytes": 2685008,
+      "sha256": "01fce32463d5fb6ca0a3e4c5d1339376e65dfe3497766950dc3efbb1a660c5cd",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261206/017e49d5589a3.png",
+      "path": "/assets/giwn-logo.png",
+      "bytes": 12184,
+      "sha256": "eb3dccabbd3e39d42b0b282fda92a3b38e45359849899321395bf70bbaf33a45",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261206/5ce4c2b6be451.png",
+      "path": "/assets/collection-1.png",
+      "bytes": 443326,
+      "sha256": "b65858f1404a2abe5a5ada3fd9e667ee442f2bdd1a239f45e1df0ac22da075a9",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261207/fee7ef089bba4.png",
+      "path": "/assets/collection-2.png",
+      "bytes": 444136,
+      "sha256": "9b7d06f4560ba0785a1dff08f5a5c5865a143426bde62a743aef70ff4e9edb06",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261207/57052361137b9.png",
+      "path": "/assets/collection-3.png",
+      "bytes": 443504,
+      "sha256": "032ae09837e81ce3ab2cbac829a877b774d3b458c0cf014e563bb70f33d79ae1",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261207/279b11bd3c7b0.png",
+      "path": "/assets/collection-4.png",
+      "bytes": 433908,
+      "sha256": "9f9ddf8c10f3c71d4cf5e42f685a6d2ada45ded8031028d323be4d23e50e7ca8",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261206/f6445e5725134.png",
+      "path": "/assets/collection-5.png",
+      "bytes": 428056,
+      "sha256": "bac1708af2b3b10a7345bae3f8ff5e2a9068bfd25f9fd510f6f0e16e814bbbe8",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261210/940f9cdd26738.png",
+      "path": "/assets/collection-6.png",
+      "bytes": 473186,
+      "sha256": "67a5c4206e141ade03184f8b26dbeec7a308a5a25c21554137da9d74664e0f44",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261210/24a372ae0aade.png",
+      "path": "/assets/collection-7.png",
+      "bytes": 488707,
+      "sha256": "3337f73f4a725e0e1ac2d14f53fbb7017645f5ef53c90a05b30e76bbe34e59e3",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261210/bf64b81c794bf.png",
+      "path": "/assets/collection-8.png",
+      "bytes": 491922,
+      "sha256": "3617fa70d37ec61f585b6fc6357da23088043b68d4e67b63b2998e231be52ee5",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261210/9d05692de90d9.png",
+      "path": "/assets/collection-9.png",
+      "bytes": 456361,
+      "sha256": "72b07fa72a5cb51447c1c18c685456f0dc537d8a88caa18e117fe55d1997bece",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn-optimized.imweb.me/v2/brand/S202610048bab5cc7c830e/3f58c162-4eb2-479f-825b-8eb8f918deda",
+      "path": "/assets/lookbook-1.webp",
+      "bytes": 300402,
+      "sha256": "9fa0426ec07378987a2ca5d82a086b0bcd57346dc29d273fb873e4527e77f532",
+      "contentType": "image/webp"
+    },
+    {
+      "source": "https://cdn-optimized.imweb.me/v2/brand/S202610048bab5cc7c830e/5c2a860f-1df8-4ed1-88f8-7cd06d794223",
+      "path": "/assets/lookbook-2.webp",
+      "bytes": 266048,
+      "sha256": "3868e515135f366c3f1250e1bff79afda73b75eb6342302229951a4dd2009e32",
+      "contentType": "image/webp"
+    },
+    {
+      "source": "https://cdn-optimized.imweb.me/v2/brand/S202610048bab5cc7c830e/dba4fcb8-3b13-413f-bcb8-cd2ff196c2b0",
+      "path": "/assets/lookbook-3.webp",
+      "bytes": 617180,
+      "sha256": "c2188974580f462306bf8a932ed6c92f812db6e35830cea3bd4b2ab2cf1e85ef",
+      "contentType": "image/webp"
+    },
+    {
+      "source": "https://cdn-optimized.imweb.me/v2/brand/S202610048bab5cc7c830e/0aa0871c-94f1-4e68-8c3e-5e6df50b0ef0",
+      "path": "/assets/lookbook-4.webp",
+      "bytes": 228202,
+      "sha256": "cb7fff1b6a5b4b8d57cae1d997962faedf2485815ce116ad5f653cbc3ad87b5f",
+      "contentType": "image/webp"
+    },
+    {
+      "source": "https://cdn-optimized.imweb.me/v2/brand/S202610048bab5cc7c830e/15d7f1d3-ef80-4b87-b7ca-70480e6f4d7d",
+      "path": "/assets/lookbook-5.webp",
+      "bytes": 162508,
+      "sha256": "0e6549f430a80716faa8f1730fc8754bdd7be33f279bf7a81380b1862509deef",
+      "contentType": "image/webp"
+    },
+    {
+      "source": "https://cdn-optimized.imweb.me/v2/brand/S202610048bab5cc7c830e/d55e7c75-3a5e-44bf-a490-9a6e76d0f5d3",
+      "path": "/assets/lookbook-6.webp",
+      "bytes": 474654,
+      "sha256": "eebc290add2f64659143be088b00f14b0e43e9c073bf62775e1666fd76669c4b",
+      "contentType": "image/webp"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20180828/5b84cc6118788.jpg",
+      "path": "/assets/about-artist.jpg",
+      "bytes": 91747,
+      "sha256": "72cd11853299845e70ec8ca8108437b1a467dbcb7f948732cad99dd557d8492c",
+      "contentType": "image/jpeg; charset=utf-8"
+    },
+    {
+      "source": "https://cdn-optimized.imweb.me/upload/S201806225b2cb00dad26e/5b86671786bbf.jpg?w=750",
+      "path": "/assets/product-1-1.jpg",
+      "bytes": 228004,
+      "sha256": "6bf60bf110aab16b4086b093c67a2183144eec3336ddbd1f9a59d72701a35d98",
+      "contentType": "image/webp"
+    },
+    {
+      "source": "https://cdn-optimized.imweb.me/upload/S201806225b2cb00dad26e/5b8667576c595.jpg?w=750",
+      "path": "/assets/product-2-1.jpg",
+      "bytes": 127934,
+      "sha256": "ac68d6a3ed6fb878653942ee621f85663ae8e7e5363063ee2b3a83d9bbb5f35c",
+      "contentType": "image/webp"
+    },
+    {
+      "source": "https://cdn-optimized.imweb.me/upload/S201806225b2cb00dad26e/5b86677dd988c.jpg?w=750",
+      "path": "/assets/product-3-1.jpg",
+      "bytes": 154048,
+      "sha256": "eac0d1ea0ec299a58b5a642612e304860bf3092661bcd8763cc6e70873c5f58d",
+      "contentType": "image/webp"
+    },
+    {
+      "source": "https://cdn-optimized.imweb.me/upload/S201806225b2cb00dad26e/5b8667a1dd05a.jpg?w=750",
+      "path": "/assets/product-4-1.jpg",
+      "bytes": 148352,
+      "sha256": "409362f9b456e6375217a760c994df3b4da62ac1d1db8e976fbb6ab979d90524",
+      "contentType": "image/webp"
+    },
+    {
+      "source": "https://cdn-optimized.imweb.me/upload/S201806225b2cb00dad26e/5b8667d2391f1.jpg?w=750",
+      "path": "/assets/product-5-1.jpg",
+      "bytes": 150914,
+      "sha256": "b564400c30e7869de9a91146c8bb83ec9b122540f3ba3affd3cc46c943eb4ddd",
+      "contentType": "image/webp"
+    },
+    {
+      "source": "https://cdn-optimized.imweb.me/upload/S201806225b2cb00dad26e/5b8667d5649a7.jpg?w=750",
+      "path": "/assets/product-5-2.jpg",
+      "bytes": 160904,
+      "sha256": "7415be7a6d11907db4edc73f5af5f8bd006a50032b0e90dbdde7452bc8ebbacb",
+      "contentType": "image/webp"
+    },
+    {
+      "source": "https://vendor-cdn.imweb.me/fonts/LibreBaskerville-Regular.woff2",
+      "path": "/assets/fonts/libre-baskerville-regular.woff2",
+      "bytes": 45416,
+      "sha256": "8693ab9025b95e186719625084f9c69605ed3a45e8634f28346d3a2f12df8a00",
+      "contentType": "binary/octet-stream"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/585108802603a.jpg",
+      "path": "/assets/archive-03.jpg",
+      "bytes": 100110,
+      "sha256": "d8df82404bb9a419f5606509392bbd7f8312e4eb90186bc54c5cd5eb270eab8d",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/5851087fb56e7.jpg",
+      "path": "/assets/archive-01.jpg",
+      "bytes": 107317,
+      "sha256": "c641d23f70648328b14531ae705e30898ed586f44774b30d79b20f7e71adfc26",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2b64b8fc5.jpg",
+      "path": "/assets/archive-full-01.jpg",
+      "bytes": 130678,
+      "sha256": "af8273eb487e50132baf47623339ce6e85c79faa1973886c8800e092c165c961",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/5851087fe8e92.jpg",
+      "path": "/assets/archive-02.jpg",
+      "bytes": 122233,
+      "sha256": "cf3d07843fed520139576e47e4bee3b1adc6668df408bca1ab3ba52a07f8d6e2",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/585108805c47e.jpg",
+      "path": "/assets/archive-04.jpg",
+      "bytes": 141327,
+      "sha256": "7a12245fc2c3379705d30996693b605dfa7750f4f53bb1af0cfbb29d0eb07861",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/585108809e036.jpg",
+      "path": "/assets/archive-05.jpg",
+      "bytes": 175445,
+      "sha256": "ac5f4e833bc673e93fdb53d041fb9dc272d2dd33db31d11a7c19535c874ad299",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2b6c7eff0.jpg",
+      "path": "/assets/archive-full-03.jpg",
+      "bytes": 553433,
+      "sha256": "31b7cbc54be9d14acd321b989948cb0e024f2675bb616a33b0cb8661e7997b2c",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/58510880c8144.jpg",
+      "path": "/assets/archive-06.jpg",
+      "bytes": 151341,
+      "sha256": "85ce1224b0271442a7969faf44651a3525e18d892ae111b4693772f2194aacfc",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2b6c41985.jpg",
+      "path": "/assets/archive-full-02.jpg",
+      "bytes": 635462,
+      "sha256": "b6eff3aa675b05c4dbcf9c2b38df4804e95932126c7b9c25a47ea53870b86ea1",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/5851088109af3.jpg",
+      "path": "/assets/archive-07.jpg",
+      "bytes": 109364,
+      "sha256": "52516d15cb3e27dd1b8c766376214d5e8981c7ed2c41c26289b9db96682a8c1b",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2b6fa1ceb.jpg",
+      "path": "/assets/archive-full-04.jpg",
+      "bytes": 731971,
+      "sha256": "780f03c26a6bff9133439cb23379058170daf986f29d57aa9ed97a425565785c",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/58510881409b4.jpg",
+      "path": "/assets/archive-08.jpg",
+      "bytes": 69934,
+      "sha256": "5c9301e48a8ac3ae3dc0604d9db824a5f084bbf2305dc78d9530340847308eb2",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2b8927d40.jpg",
+      "path": "/assets/archive-full-06.jpg",
+      "bytes": 172117,
+      "sha256": "e4ccbf991736be0c15c95e1af8db2e625935686631c1684cc50ed085854e0191",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2b89bbce4.jpg",
+      "path": "/assets/archive-full-08.jpg",
+      "bytes": 169931,
+      "sha256": "e95a75c6924ef52336c9bff503350ed6c1cf6d06868f560d4765e2046011c8d6",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/58510881ae0a0.jpg",
+      "path": "/assets/archive-10.jpg",
+      "bytes": 108097,
+      "sha256": "8554758b33991157ba01af62de9bd48a289ed8e206b0002c6df333ac0497f0a3",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/585108817bc2c.jpg",
+      "path": "/assets/archive-09.jpg",
+      "bytes": 177127,
+      "sha256": "09a731026af34be55d69afe4756bf85116c45a478975e1bd879d18874fd290f8",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2b749470a.jpg",
+      "path": "/assets/archive-full-05.jpg",
+      "bytes": 782923,
+      "sha256": "b68105667cc6efe512bdf79515235523bfc7b4030fcfdf6337da3d47f0f5aff7",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2b896dc88.jpg",
+      "path": "/assets/archive-full-07.jpg",
+      "bytes": 503357,
+      "sha256": "03ec06bc0ad4fe19ef70325fee15e7c7d83605c9d24387109b731bb821d8f06e",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2bae5a30a.jpg",
+      "path": "/assets/archive-full-12.jpg",
+      "bytes": 462465,
+      "sha256": "c0b00a84dc65e174c23e9cb9928a4803b1c1e61f3cf24b39203fabad6744fc8e",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2bae08ba7.jpg",
+      "path": "/assets/archive-full-11.jpg",
+      "bytes": 261972,
+      "sha256": "25b4b51030a4956766ca9bf2ab15653c56d55ab40fa2505893b06e6ebcbe21e9",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/585108829bbdb.jpg",
+      "path": "/assets/archive-13.jpg",
+      "bytes": 95415,
+      "sha256": "2b2b11b7b83d7d6f676d1be46d779868ef1f07667bdeb19b4434c2a6cc73a19d",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2c261da61.jpg",
+      "path": "/assets/archive-full-13.jpg",
+      "bytes": 233454,
+      "sha256": "68fbacd308ad684b51e55493cd78bb1d6bc0f07c03c2c8c0fdf975b2183482c3",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/58510882d4561.jpg",
+      "path": "/assets/archive-14.jpg",
+      "bytes": 133392,
+      "sha256": "fa98a9438022293d01e734c3573e97b505616c6639705e52dc6a3e5dc06e1404",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2c2668eb1.jpg",
+      "path": "/assets/archive-full-14.jpg",
+      "bytes": 291512,
+      "sha256": "62855967b2955bac488a3f5803c7d2fcb6d5973e0ca11da91e50471e6ba4f725",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/585108831a82f.jpg",
+      "path": "/assets/archive-15.jpg",
+      "bytes": 186237,
+      "sha256": "ad7f04d99dbc10756b092bbbf9c1ed4f5a2116ae3edd6a1b7ab7876e3b6da354",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/58510882023a3.jpg",
+      "path": "/assets/archive-11.jpg",
+      "bytes": 215953,
+      "sha256": "6c20c2659516383c4c88af203db32a14fb3c681c8587ccbb1b5b74022733543a",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/585108835eeee.jpg",
+      "path": "/assets/archive-16.jpg",
+      "bytes": 163337,
+      "sha256": "cf82cb9e048383b1cc326b11b4b8a628239777b43b8546105ccc4bb77b3d92f2",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2c272ee8a.jpg",
+      "path": "/assets/archive-full-16.jpg",
+      "bytes": 367865,
+      "sha256": "94f129f2651e31dd47847a49e25e7ea2e8523e8fdbe7a92c1d4141e86daf58ff",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/585108825c57b.jpg",
+      "path": "/assets/archive-12.jpg",
+      "bytes": 211042,
+      "sha256": "2f49e6dc199924ee0e5ec4441a394bc4608d501dac62280c94dd0566fb3a7c04",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/58510883d0b57.jpg",
+      "path": "/assets/archive-18.jpg",
+      "bytes": 75591,
+      "sha256": "af14f9e6a0b0cd54d51e0c9fde4530aa2ead0615c908b63344fb06cdb6929ba2",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2d2d2335a.jpg",
+      "path": "/assets/archive-full-17.jpg",
+      "bytes": 226293,
+      "sha256": "44ddfc1ee53898879910b2d4810065db694bdf3f0359fb218d4f6abd27c1587b",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/58510883a763f.jpg",
+      "path": "/assets/archive-17.jpg",
+      "bytes": 185763,
+      "sha256": "79b16e6d6bb36fa8cec07a546671181b68e66b3e74560cbff027f9e19864268e",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2b8a04d29.jpg",
+      "path": "/assets/archive-full-09.jpg",
+      "bytes": 369131,
+      "sha256": "7269c570b88b27ef97945d6da00f32c4e273c54d5c54002ea9815a1f16e91cb0",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/5851088402a8f.jpg",
+      "path": "/assets/archive-19.jpg",
+      "bytes": 104862,
+      "sha256": "fb6e362937a59f99cd466347265da45a217229f52189c93198e14fdd69b9d75e",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2d2da851e.jpg",
+      "path": "/assets/archive-full-18.jpg",
+      "bytes": 186258,
+      "sha256": "4c6b8f5d373c43a60bcdc5afcc6e82854fe47bf35a1fcaaffc36afc0d8df0311",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2c26cb1ce.jpg",
+      "path": "/assets/archive-full-15.jpg",
+      "bytes": 407734,
+      "sha256": "b228e5ce08de0d6ba6f52a8b7663909da0980744a89e4a288010d8e03cf09d45",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161214/5851088436197.jpg",
+      "path": "/assets/archive-20.jpg",
+      "bytes": 102557,
+      "sha256": "ade5137b9f5347cddbe50c506fb212694cc25d219d2c583bae62162b5d5e7c31",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2d2e4b1d0.jpg",
+      "path": "/assets/archive-full-20.jpg",
+      "bytes": 126578,
+      "sha256": "ec4517d834fb56c8a94c6381cb180372eb53b8cb6e535cfef09da0b76d4e50c6",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2d2de41cc.jpg",
+      "path": "/assets/archive-full-19.jpg",
+      "bytes": 244853,
+      "sha256": "07f9d07ec1e602832a048026e33dfdb61a39f6aa2dd5290829f62a0b3744164f",
+      "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20161013/57ff2b8a407ef.jpg",
+      "path": "/assets/archive-full-10.jpg",
+      "bytes": 251787,
+      "sha256": "5d1eaf500e3d78e1c0fca9d1703bb943d94c8a84ab5d2c93a5dda1a56f93a1b6",
+      "contentType": "image/jpeg"
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "source": "https://giwn3.imweb.me",
+  "capturedOn": "2026-12-10",
+  "home": {
+    "desktop": [
+      {
+        "image": "/assets/home-desktop-1.jpg"
+      },
+      {
+        "image": "/assets/home-desktop-2.png"
+      },
+      {
+        "image": "/assets/home-desktop-3.png"
+      }
+    ],
+    "mobile": [
+      {
+        "image": "/assets/home-mobile-1.png"
+      },
+      {
+        "image": "/assets/home-mobile-2.png"
+      },
+      {
+        "image": "/assets/home-mobile-3.png"
+      }
+    ]
+  },
+  "collections": [
+    {
+      "title": "목[木] — Wood ; Growth & Start",
+      "description": "The energy of new beginnings and the first step that sets growth in motion.",
+      "image": "/assets/collection-1.png",
+      "productId": 1
+    },
+    {
+      "title": "화[火] — Fire ; Passion & Presence",
+      "description": "The energy of passion and the confidence to make your presence felt.",
+      "image": "/assets/collection-2.png",
+      "productId": 2
+    },
+    {
+      "title": "토[土] — Earth ; Balance & Faith",
+      "description": "The steadiness to hold your center and the openness to make room for others.",
+      "image": "/assets/collection-3.png",
+      "productId": 3
+    },
+    {
+      "title": "금[金] — Metal ; Control & Decision",
+      "description": "The clarity to make a decision and the restraint to know where to draw the line.",
+      "image": "/assets/collection-4.png",
+      "productId": 4
+    },
+    {
+      "title": "수[水] — Water ; Insight & Wisdom",
+      "description": "The insight to read the moment and the flexibility to move with it.",
+      "image": "/assets/collection-5.png",
+      "productId": 5
+    },
+    {
+      "title": "청룡[流] — East ; Thrive Navy",
+      "description": "The energy to move with change and find your way forward.",
+      "image": "/assets/collection-6.png",
+      "productId": 4
+    },
+    {
+      "title": "백호[斷] — West ; Force Gray",
+      "description": "The courage to make a clear choice and the resolve to see it through.",
+      "image": "/assets/collection-7.png",
+      "productId": 5
+    },
+    {
+      "title": "주작[炎] — Metal ; Control & Decision",
+      "description": "The spark that awakens passion and brings it to life.",
+      "image": "/assets/collection-8.png",
+      "productId": 4
+    },
+    {
+      "title": "현무[靜] — Water ; Insight & Wisdom",
+      "description": "The quiet strength to stay grounded when the world around you shifts.",
+      "image": "/assets/collection-9.png",
+      "productId": 5
+    }
+  ],
+  "carousel": [
+    "/assets/lookbook-1.webp",
+    "/assets/lookbook-2.webp",
+    "/assets/lookbook-3.webp",
+    "/assets/lookbook-4.webp",
+    "/assets/lookbook-5.webp",
+    "/assets/lookbook-6.webp"
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Signature Vase",
+      "price": 150000,
+      "originalPrice": 170000,
+      "images": [
+        "/assets/product-1-1.jpg"
+      ],
+      "summary": "<p><strong>Specs:</strong></p><ul><li>Size: 14oz / 710 ml</li><li>Dimensions: φ3.1 in x H3.1 in x W4.3 in / φ80 x H80 x W110 mm</li><li>Material: porcelain</li><li>User Recommendations: microwave and dishwasher safe</li></ul>",
+      "detail": "<p>The Signature Vase, basic item designed with broad base, stable form, and just the right thickness and weight.</p><p><br></p><p>This series of mugs has a humble yet dignified character. The natural texture of the clay peeks out at the base below a layer of calm colored glazing, the edges of the mugs are reminiscent of quarried stone.</p><p><br></p><p>The Signature Vase is produced in Hasami Village, in Nagasaki prefecture using sandstone special to the area, made in Japan.</p><p><br></p><p><strong>Specs:</strong></p><ul><li>Size: 14oz / 710 ml</li><li>Dimensions: φ3.1 in x H3.1 in x W4.3 in / φ80 x H80 x W110 mm</li><li>Material: porcelain</li><li>User Recommendations: microwave and dishwasher safe</li></ul><p>&lt;교환 및 반품 가능 기간&gt;</p><p>- 계약내용에 관한 서면을 받은 날부터 7일. 다만, 그 서면을 받은 때보다 재화등의 공급이 늦게 이루어진 경우에는 재화등을 공급받거나 재화등의 공급이 시작된 날부터 7일</p><p>- 공급받은 상품 및 용역의 내용이 표시﹒광고의 내용과 다르거나 계약내용과 다르게 이행된 경우에는 그 재화등을 공급받은 날 부터 3개월 이내, 그 사실을 안 날 또는 알 수 있었던 날부터 30일이내</p>",
+      "hasOption": true,
+      "optionName": "Size",
+      "options": [
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Small Bowl",
+      "price": 25000,
+      "originalPrice": null,
+      "images": [
+        "/assets/product-2-1.jpg"
+      ],
+      "summary": "<p><strong>Specs:</strong></p><ul><li>Dimensions: φ5.3 in x H2 in / φ135 x H50 mm</li><li>Material: porcelain</li><li>User Recommendations: microwave and dishwasher safe</li></ul>",
+      "detail": "<p>The Small Bowl, basic item designed with broad base, stable form, and just the right thickness and weight.</p><p><br></p><p>This series of mugs has a humble yet dignified character. The natural texture of the clay peeks out at the base below a layer of calm colored glazing, the edges of the mugs are reminiscent of quarried stone.</p><p><br></p><p>The Small Bowl is produced in Hasami Village, in Nagasaki prefecture using sandstone special to the area, made in Japan.</p><p><br></p><p><strong>Specs:</strong></p><ul><li>Dimensions: φ5.3 in x H2 in / φ135 x H50 mm</li><li>Material: porcelain</li><li>User Recommendations: microwave and dishwasher safe</li></ul><p>&lt;교환 및 반품 가능 기간&gt;</p><p>- 계약내용에 관한 서면을 받은 날부터 7일. 다만, 그 서면을 받은 때보다 재화등의 공급이 늦게 이루어진 경우에는 재화등을 공급받거나 재화등의 공급이 시작된 날부터 7일</p><p>- 공급받은 상품 및 용역의 내용이 표시﹒광고의 내용과 다르거나 계약내용과 다르게 이행된 경우에는 그 재화등을 공급받은 날 부터 3개월 이내, 그 사실을 안 날 또는 알 수 있었던 날부터 30일이내</p>",
+      "hasOption": false,
+      "optionName": "Type",
+      "options": []
+    },
+    {
+      "id": 3,
+      "name": "Dinner Plate",
+      "price": 110000,
+      "originalPrice": null,
+      "images": [
+        "/assets/product-3-1.jpg"
+      ],
+      "summary": "<p><strong>Specs:</strong></p><ul><li>Dimensions:<ul><li>Small: φ6.3 in x H0.7 in / φ160 x H17 mm</li><li>Medium: φ7.9 in x H0.7 in / φ200 x H18 mm</li><li>Large: φ9.8 in x H0.8 in / φ250 x H20 mm</li></ul></li><li>Material: porcelain</li><li>User Recommendations: microwave and dishwasher safe</li></ul>",
+      "detail": "<p>The Dinner Plate, basic item designed with broad base, stable form, and just the right thickness and weight.</p><p><br></p><p>This series of mugs has a humble yet dignified character. The natural texture of the clay peeks out at the base below a layer of calm colored glazing, the edges of the mugs are reminiscent of quarried stone.</p><p><br></p><p>The Dinner Plate is produced in Hasami Village, in Nagasaki prefecture using sandstone special to the area, made in Japan.</p><p><br></p><p><strong>Specs:</strong></p><ul><li>Dimensions:<ul><li>Small: φ6.3 in x H0.7 in / φ160 x H17 mm</li><li>Medium: φ7.9 in x H0.7 in / φ200 x H18 mm</li><li>Large: φ9.8 in x H0.8 in / φ250 x H20 mm</li></ul></li><li>Material: porcelain</li><li>User Recommendations: microwave and dishwasher safe</li></ul><p>&lt;교환 및 반품 가능 기간&gt;</p><p>- 계약내용에 관한 서면을 받은 날부터 7일. 다만, 그 서면을 받은 때보다 재화등의 공급이 늦게 이루어진 경우에는 재화등을 공급받거나 재화등의 공급이 시작된 날부터 7일</p><p>- 공급받은 상품 및 용역의 내용이 표시﹒광고의 내용과 다르거나 계약내용과 다르게 이행된 경우에는 그 재화등을 공급받은 날 부터 3개월 이내, 그 사실을 안 날 또는 알 수 있었던 날부터 30일이내</p>",
+      "hasOption": false,
+      "optionName": "Type",
+      "options": []
+    },
+    {
+      "id": 4,
+      "name": "Cera Mug",
+      "price": 25000,
+      "originalPrice": null,
+      "images": [
+        "/assets/product-4-1.jpg"
+      ],
+      "summary": "<p><strong>Specs:</strong></p><ul><li>Dimensions:<ul><li>S: 10.1oz / 300ml: φ3.3 in x H3.1 x W4.3 in / φ85 x H80 x W110 mm</li><li>L: 13.8oz / 410ml: φ3.5 in x H3.9 x W4.5 in / φ90 x H100 x W115 mm</li><li>Tall: 12.1oz / 360ml: φ3.1 in x H4.5 x W4.3 in / φ80 x H115 x W110 mm</li><li>Wide: 13.5oz / 400ml: φ4.3 in x H2.7 x W5.5 in / φ110 x H70 x W140 mm</li></ul></li><li>Material: porcelain</li><li>User Recommendations: microwave and dishwasher safe</li></ul>",
+      "detail": "<p>The Mug, basic item designed with broad base, stable form, and just the right thickness and weight.</p><p><br></p><p>This series of mugs has a humble yet dignified character. The natural texture of the clay peeks out at the base below a layer of calm colored glazing, the edges of the mugs are reminiscent of quarried stone.</p><p><br></p><p>The Mug is produced in Hasami Village, in Nagasaki prefecture using sandstone special to the area, made in Japan.</p><p><br></p><p><strong>Specs:</strong></p><ul><li>Dimensions:<ul><li>S: 10.1oz / 300ml: φ3.3 in x H3.1 x W4.3 in / φ85 x H80 x W110 mm</li><li>L: 13.8oz / 410ml: φ3.5 in x H3.9 x W4.5 in / φ90 x H100 x W115 mm</li><li>Tall: 12.1oz / 360ml: φ3.1 in x H4.5 x W4.3 in / φ80 x H115 x W110 mm</li><li>Wide: 13.5oz / 400ml: φ4.3 in x H2.7 x W5.5 in / φ110 x H70 x W140 mm</li></ul></li><li>Material: porcelain</li><li>User Recommendations: microwave and dishwasher safe</li></ul><p>&lt;교환 및 반품 가능 기간&gt;</p><p>- 계약내용에 관한 서면을 받은 날부터 7일. 다만, 그 서면을 받은 때보다 재화등의 공급이 늦게 이루어진 경우에는 재화등을 공급받거나 재화등의 공급이 시작된 날부터 7일</p><p>- 공급받은 상품 및 용역의 내용이 표시﹒광고의 내용과 다르거나 계약내용과 다르게 이행된 경우에는 그 재화등을 공급받은 날 부터 3개월 이내, 그 사실을 안 날 또는 알 수 있었던 날부터 30일이내</p>",
+      "hasOption": false,
+      "optionName": "Type",
+      "options": []
+    },
+    {
+      "id": 5,
+      "name": "Bottle - 2 type",
+      "price": 80000,
+      "originalPrice": null,
+      "images": [
+        "/assets/product-5-1.jpg",
+        "/assets/product-5-2.jpg"
+      ],
+      "summary": "<p><strong>Specs</strong></p><ul><li>Dimensions:<ul><li>12oz / 350ml: ø2.8 in x H6.8 in / φ70 x H170 mm<br>Opening: φ2.17 in / φ55 mm</li><li>17oz / 500ml: ø2.9 in x H7.8 in / φ73 x H197 mm<br>Opening: φ2.36 in / φ60 mm</li></ul></li><li>Keep content hot (65℃/149 F) for 6 hours.&#160;</li><li>Keep content cold (8℃ / 46 F) for 6 hours.&#160;</li><li>Material:<ul><li>Stainless steel: stainless steel, polypropylene and silicone</li><li>Color type: stainless steel, powder coating, polypropylene, silicone&#160;</li></ul></li><li>User recommandations: do not go to the dishwasher</li></ul>",
+      "detail": "<p>The Bottle, basic item designed with broad base, stable form, and just the right thickness and weight.</p><p><br></p><p>This series of mugs has a humble yet dignified character. The natural texture of the clay peeks out at the base below a layer of calm colored glazing, the edges of the mugs are reminiscent of quarried stone.</p><p><br></p><p>The Bottle is produced in Hasami Village, in Nagasaki prefecture using sandstone special to the area, made in Japan.</p><p><br></p><p><strong>Specs</strong></p><ul><li>Dimensions:<ul><li>12oz / 350ml: ø2.8 in x H6.8 in / φ70 x H170 mm<br>Opening: φ2.17 in / φ55 mm</li><li>17oz / 500ml: ø2.9 in x H7.8 in / φ73 x H197 mm<br>Opening: φ2.36 in / φ60 mm</li></ul></li><li>Keep content hot (65℃/149 F) for 6 hours.&#160;</li><li>Keep content cold (8℃ / 46 F) for 6 hours.&#160;</li><li>Material:<ul><li>Stainless steel: stainless steel, polypropylene and silicone</li><li>Color type: stainless steel, powder coating, polypropylene, silicone&#160;</li></ul></li><li>User recommandations: do not go to the dishwasher</li></ul><p>&lt;교환 및 반품 가능 기간&gt;</p><p>- 계약내용에 관한 서면을 받은 날부터 7일. 다만, 그 서면을 받은 때보다 재화등의 공급이 늦게 이루어진 경우에는 재화등을 공급받거나 재화등의 공급이 시작된 날부터 7일</p><p>- 공급받은 상품 및 용역의 내용이 표시﹒광고의 내용과 다르거나 계약내용과 다르게 이행된 경우에는 그 재화등을 공급받은 날 부터 3개월 이내, 그 사실을 안 날 또는 알 수 있었던 날부터 30일이내</p>",
+      "hasOption": true,
+      "optionName": "Type",
+      "options": [
+        "Long",
+        "Short"
+      ]
+    }
+  ],
+  "about": {
+    "image": "/assets/about-artist.jpg",
+    "blocks": [
+      "<div><h5>Tom's Ceramic Lab.</h5></div>",
+      "<div><p>It is a fresh interpretation of tableware for the modern lifestyle.<br>Knowledge and skills were inherited to develop the product - from the proportion of clay and glaze, to the sensitive transformations while firing that depend on temperature and humidity. Featuring the warm textures of clay, the humble designs give comfort to the user.</p></div>",
+      "<div><h5>Philosopy</h5></div>",
+      "<div><p>Not just a bowl.<br>“In working in clay, one communes with other works that have been fabricated and<br>exist over hundreds and thousands of years,”</p></div>",
+      "<div><h5>Exhibition</h5></div>",
+      "<div><p><strong>Domestic</strong></p><ul style=\"margin-top:5px;\"><li>A Singular Sense of Urgency <span style=\"color:rgba(55,55,55,0.5);\">May 20th-June 12th, 2016.</span></li><li>Art's FOCAL POINT. <span style=\"color:rgba(55,55,55,0.5);\">April 20th-July 12th, 2016.</span></li><li>2016 SPE National Conference in Las Vegas <span style=\"color:rgba(55,55,55,0.5);\">March 10th-13th, 2013.</span></li></ul><p><strong>Overseas</strong></p><ul style=\"margin-top:5px;\"><li>Clay The Preservation selected by Holly Hughes <span style=\"color:rgba(55,55,55,0.5);\">July 5th, 2016.</span></li><li>The Good, The Bad, and The Ugly <span style=\"color:rgba(55,55,55,0.5);\">April 5th-15th, 2016.</span></li><li>Critical Mass Top 50 Exhibition <span style=\"color:rgba(55,55,55,0.5);\">June 9th-12th, 2016.</span></li></ul></div>"
+    ]
+  },
+  "logo": "/assets/giwn-logo.png",
+  "gallery": [
+    {
+      "image": "/assets/archive-01.jpg",
+      "fullImage": "/assets/archive-full-01.jpg",
+      "title": "Hey! Recently we were working on a project for ..",
+      "body": "We design and build digital products people enjoy using..."
+    },
+    {
+      "image": "/assets/archive-02.jpg",
+      "fullImage": "/assets/archive-full-02.jpg",
+      "title": "A new project is an opportunity to create something unique.",
+      "body": "We are a Creative Digital Agency based in Buenos Aires, Argentina. We take pride in designing and building..."
+    },
+    {
+      "image": "/assets/archive-03.jpg",
+      "fullImage": "/assets/archive-full-03.jpg",
+      "title": "We look forward to working with you on your next project",
+      "body": "As an interdisciplinary agile team, our production process is flexible, collaborative, and adapts to each client’s needs"
+    },
+    {
+      "image": "/assets/archive-04.jpg",
+      "fullImage": "/assets/archive-full-04.jpg",
+      "title": "Style Tiles are always a good option to show work in progress!",
+      "body": "We are working on the UX/UI design for a large hotel owners and hospitality management company."
+    },
+    {
+      "image": "/assets/archive-05.jpg",
+      "fullImage": "/assets/archive-full-05.jpg",
+      "title": "You can check the attachment for a full view..",
+      "body": "More shots with final designs coming soon."
+    },
+    {
+      "image": "/assets/archive-06.jpg",
+      "fullImage": "/assets/archive-full-06.jpg",
+      "title": "This is a proposal to add value to a crowdfunding listing page",
+      "body": "we streamline the process without having to make multiple mockups."
+    },
+    {
+      "image": "/assets/archive-07.jpg",
+      "fullImage": "/assets/archive-full-07.jpg",
+      "title": "Clients easily understand them",
+      "body": "Style tiles serve as a flexible starting point that helps us easily communicate the essence of a visual brand for the web."
+    },
+    {
+      "image": "/assets/archive-08.jpg",
+      "fullImage": "/assets/archive-full-08.jpg",
+      "title": "we have a lot of fun during this phase.",
+      "body": "We are working on an exciting project for a company in the investment business. Stay tuned!"
+    },
+    {
+      "image": "/assets/archive-09.jpg",
+      "fullImage": "/assets/archive-full-09.jpg",
+      "title": "Hey! Recently we were working on a project for ..",
+      "body": "We design and build digital products people enjoy using..."
+    },
+    {
+      "image": "/assets/archive-10.jpg",
+      "fullImage": "/assets/archive-full-10.jpg",
+      "title": "A new project is an opportunity to create something unique.",
+      "body": "We are a Creative Digital Agency based in Buenos Aires, Argentina. We take pride in designing and building..."
+    },
+    {
+      "image": "/assets/archive-11.jpg",
+      "fullImage": "/assets/archive-full-11.jpg",
+      "title": "We look forward to working with you on your next project",
+      "body": "As an interdisciplinary agile team, our production process is flexible, collaborative, and adapts to each client’s needs"
+    },
+    {
+      "image": "/assets/archive-12.jpg",
+      "fullImage": "/assets/archive-full-12.jpg",
+      "title": "Style Tiles are always a good option to show work in progress!",
+      "body": "We are working on the UX/UI design for a large hotel owners and hospitality management company."
+    },
+    {
+      "image": "/assets/archive-13.jpg",
+      "fullImage": "/assets/archive-full-13.jpg",
+      "title": "You can check the attachment for a full view..",
+      "body": "More shots with final designs coming soon."
+    },
+    {
+      "image": "/assets/archive-14.jpg",
+      "fullImage": "/assets/archive-full-14.jpg",
+      "title": "This is a proposal to add value to a crowdfunding listing page",
+      "body": "we streamline the process without having to make multiple mockups."
+    },
+    {
+      "image": "/assets/archive-15.jpg",
+      "fullImage": "/assets/archive-full-15.jpg",
+      "title": "Clients easily understand them",
+      "body": "Style tiles serve as a flexible starting point that helps us easily communicate the essence of a visual brand for the web."
+    },
+    {
+      "image": "/assets/archive-16.jpg",
+      "fullImage": "/assets/archive-full-16.jpg",
+      "title": "we have a lot of fun during this phase.",
+      "body": "We are working on an exciting project for a company in the investment business. Stay tuned!"
+    },
+    {
+      "image": "/assets/archive-17.jpg",
+      "fullImage": "/assets/archive-full-17.jpg",
+      "title": "Hey! Recently we were working on a project for ..",
+      "body": "We design and build digital products people enjoy using..."
+    },
+    {
+      "image": "/assets/archive-18.jpg",
+      "fullImage": "/assets/archive-full-18.jpg",
+      "title": "A new project is an opportunity to create something unique.",
+      "body": "We are a Creative Digital Agency based in Buenos Aires, Argentina. We take pride in designing and building..."
+    },
+    {
+      "image": "/assets/archive-19.jpg",
+      "fullImage": "/assets/archive-full-19.jpg",
+      "title": "We look forward to working with you on your next project",
+      "body": "As an interdisciplinary agile team, our production process is flexible, collaborative, and adapts to each client’s needs"
+    },
+    {
+      "image": "/assets/archive-20.jpg",
+      "fullImage": "/assets/archive-full-20.jpg",
+      "title": "Style Tiles are always a good option to show work in progress!",
+      "body": "We are working on the UX/UI design for a large hotel owners and hospitality management company."
+    }
+  ]
+}
