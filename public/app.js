@@ -135,7 +135,7 @@ $$('[data-category]').forEach(button => button.addEventListener('click', () => $
 $$('[data-lightbox]').forEach(button => button.addEventListener('click', () => openDialog(`<h2 id="dialog-title" class="visually-hidden">작품 크게 보기</h2><img class="lightbox-image" src="${button.dataset.lightbox}" alt="${escape(button.dataset.lightboxCaption)}"><p class="lightbox-caption">${escape(button.dataset.lightboxCaption)}</p>`,true)));
 
 const contactForm = $('.contact-form');
-if (contactForm && ['localhost','127.0.0.1','::1'].includes(location.hostname)) contactForm.addEventListener('submit', e => { e.preventDefault(); toast('로컬에서는 전송되지 않습니다. Netlify 배포 후 문의를 접수할 수 있습니다.'); });
+if (contactForm) contactForm.addEventListener('submit', e => { e.preventDefault(); toast('문의 전송 기능을 준비 중입니다.'); });
 
 function readCart() {
   try { return normalizeCart(JSON.parse(localStorage.getItem(CART_KEY) || '[]'), products); }

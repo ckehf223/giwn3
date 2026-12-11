@@ -1,0 +1,39 @@
+@font-face {
+  font-family: 'Arita-buri';
+  src: url('./Arita-buriHL.woff') format('woff');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arita-buri';
+  src: url('./Arita-buriL.woff') format('woff');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arita-buri';
+  src: url('./Arita-buriM.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arita-buri';
+  src: url('./Arita-buriSB.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arita-buri';
+  src: url('./Arita-buriB.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}

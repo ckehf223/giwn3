@@ -1,0 +1,165 @@
+/* Public Imweb Contact page, measured on 2026-12-11. */
+@import url('/assets/fonts/arita-buri.css');
+
+:root {
+  --serif: 'Libre Baskerville', 'Arita-buri', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Nanum Gothic', 'Noto Sans', sans-serif;
+}
+
+/* Keep the original white desktop logo on white inner pages. */
+.logo img { filter: none; }
+.account-nav { font-size: 13px; color: #555; min-width: 155.760417px; justify-content: space-between; }
+.home-page .account-nav { color: #fff; }
+
+@media (min-width: 992px) {
+  .desktop-nav { font-size: 14px; color: #555; }
+  .desktop-nav > ul { gap: 0; }
+  .desktop-nav .nav-item > a {
+    display: flex;
+    align-items: center;
+    height: 70px;
+    padding: 0 15px;
+    position: relative;
+    border: 0;
+    line-height: 1.6;
+  }
+  .desktop-nav .nav-item > a[aria-current='page'] { color: #212121; }
+  .desktop-nav .nav-item > a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    left: 15px;
+    right: 15px;
+    border-bottom: 1px solid currentColor;
+  }
+  .home-page .desktop-nav { color: #fff; }
+}
+
+.contact-page {
+  max-width: 610px;
+  width: calc(100% - 30px);
+  padding: 135px 0 106px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.contact-heading { display: flow-root; }
+.contact-heading h1,
+.contact-heading h2 {
+  font-size: 22.282px;
+  line-height: 1.2;
+  font-weight: 400;
+  margin: 10px 0;
+}
+.contact-intro { margin-top: 30px; }
+.contact-information { margin-top: 61px; }
+.contact-information p { margin: 0 0 30px; }
+.contact-information p:last-child { margin-bottom: 0; }
+.contact-information strong { font-weight: 700; }
+.contact-information a { text-decoration: underline; }
+.contact-inquire { margin-top: 61px; }
+.contact-form {
+  display: block;
+  width: calc(66.6666667% - 10px);
+  margin-top: 30px;
+}
+.contact-field { margin: 0 0 15px; }
+.contact-field label {
+  display: block;
+  margin: 0 0 5px;
+  line-height: 1.6;
+}
+.contact-form input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 6px 12px;
+  border: 1px solid rgba(0, 0, 0, .1);
+  border-radius: 0;
+  background: #fff;
+  color: #212121;
+  font: 13px/1.42857143 var(--serif);
+  box-shadow: none;
+}
+.contact-form input { height: 34px; }
+.contact-form textarea { height: auto; resize: both; }
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: #c8cbd4; outline: 0; }
+.contact-form > .contact-submit {
+  display: inline-block;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 10px 20px;
+  border: 1px solid #c8cbd4;
+  background: #c8cbd4;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.42857143;
+  letter-spacing: 1px;
+}
+.contact-submit:hover,
+.contact-submit:focus-visible { background: #555; border-color: #555; color: #fff; }
+
+/* Preserve the source footer's empty inline boxes and their baseline spacing. */
+.source-footer {
+  background: #c8cbd4;
+  color: #fff;
+  text-align: center;
+  padding: 30px 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.footer-inner { max-width: 1280px; width: 100%; padding: 0 15px; margin: 0 auto; }
+.footer-empty-social { display: inline-block; }
+.footer-custom-text { margin-top: 5px; margin-bottom: 10px; }
+.footer-policy ul { display: inline-block; list-style: none; padding: 0; margin: 0; }
+.footer-policy li { float: left; }
+.footer-policy a { display: inline; padding: 3px 7.5px; }
+.footer-policy .footer-privacy { font-weight: 700; }
+.footer-company p { margin: 10px 0; }
+.footer-company span { display: inline-block; margin-right: 8px; }
+
+@media (max-width: 991px) {
+  :root { --header-height: 46.666667px; }
+  .site-header,
+  .header-inner { height: 46.666667px; }
+  .site-header { border-bottom-color: rgba(0, 0, 0, .5); }
+  .logo::after { font-size: 18px; line-height: 1.6; }
+  .mobile-controls { gap: 10px; margin-right: 0; }
+  .mobile-controls .icon-button { width: 26px; padding: 5px; }
+  .mobile-controls .icon-button:first-child { width: 18px; padding: 0; }
+  .mobile-controls .icon-button:first-child svg { width: 18px; height: 20px; }
+  .menu-toggle span { width: 16px; }
+  .contact-page { padding: 37.5px 0 53.5px; }
+  .contact-heading h1,
+  .contact-heading h2 { font-size: 18px; line-height: 1.5; }
+  .contact-intro { margin-top: 15px; }
+  .contact-information { margin-top: 31px; }
+  .contact-information p { margin-bottom: 15px; }
+  .contact-inquire { margin-top: 31px; }
+  .contact-form { width: 100%; margin-top: 15px; }
+  .contact-form input,
+  .contact-form textarea { font-size: 16px; }
+  .site-footer .mobile-footer {
+    display: flex;
+    flex-direction: column;
+    padding: 0 15px;
+    border: 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .mobile-footer-widget { margin: 5px 0; }
+  .mobile-footer .mobile-footer-widget p { margin: 0; font-size: 12px; line-height: 1.6; color: #555; }
+  .mobile-footer .social-links { display: flex; align-items: center; gap: 10px; height: 21.166667px; color: rgba(85, 85, 85, .7); }
+  .mobile-footer-rule { margin-left: -15px; margin-right: -15px; }
+  .mobile-footer-rule hr { margin: 0; border: 0; border-top: 1px solid #ccc; }
+  .mobile-footer .mobile-footer-hosting { margin-top: 10px !important; font-size: 13px !important; }
+  .mobile-footer-spacer { margin: 5px 0; }
+  .footer-spacer-top { height: 17px; }
+  .footer-spacer-bottom { height: 19px; }
+  .source-footer { padding: 30px 0; font-size: 12px; }
+  .footer-empty-social,
+  .footer-policy { margin: 7px 0; }
+  .footer-policy li { float: none; display: inline-block; }
+}

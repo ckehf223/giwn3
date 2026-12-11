@@ -491,6 +491,69 @@
       "bytes": 251787,
       "sha256": "5d1eaf500e3d78e1c0fca9d1703bb943d94c8a84ab5d2c93a5dda1a56f93a1b6",
       "contentType": "image/jpeg"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20180829/5b866e8876899.png",
+      "path": "/assets/favicon-original.png",
+      "bytes": 413,
+      "sha256": "872b71c32855106aa2e2dc2b772d27394e8867ce68932c68c605aac5a1e62da2",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20180829/5b866e86ebf5f.png",
+      "path": "/assets/apple-touch-original.png",
+      "bytes": 388,
+      "sha256": "ef303e64803fc45dc326c9296286507a5a640db5088566983e2899cc2ac7822e",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://cdn.imweb.me/thumbnail/20261206/1dd3dcacaf6e8.png",
+      "path": "/assets/giwn-logo-inner.png",
+      "bytes": 12325,
+      "sha256": "2e8b9f83aa12004b75b30109ea3a53eb7ec8518a7f8106029d2c49bcf90e324b",
+      "contentType": "image/png; charset=utf-8"
+    },
+    {
+      "source": "https://vendor-cdn.imweb.me/fonts/Arita-buriHL.woff",
+      "path": "/assets/fonts/Arita-buriHL.woff",
+      "bytes": 1523012,
+      "sha256": "b3282694fc5e249bbb243b11257258cd3831f70076bb260d73ff5e1ec448bbe1",
+      "contentType": "application/font-woff"
+    },
+    {
+      "source": "https://vendor-cdn.imweb.me/fonts/Arita-buriL.woff",
+      "path": "/assets/fonts/Arita-buriL.woff",
+      "bytes": 3403356,
+      "sha256": "3cc6a9d05ae5d0beb73f1a7b0b2a91d9bad59b6457a126978b5db55a87cf6628",
+      "contentType": "application/font-woff"
+    },
+    {
+      "source": "https://vendor-cdn.imweb.me/fonts/Arita-buriM.woff",
+      "path": "/assets/fonts/Arita-buriM.woff",
+      "bytes": 4290100,
+      "sha256": "a93445479999ac0b631ea78967f3ce7f44d39f0db6819ace6e91161d3c498377",
+      "contentType": "application/font-woff"
+    },
+    {
+      "source": "https://vendor-cdn.imweb.me/fonts/Arita-buriSB.woff",
+      "path": "/assets/fonts/Arita-buriSB.woff",
+      "bytes": 3233080,
+      "sha256": "40eac984e2f3846d7f820b8dc81cb1be519670e96d01fde29c3ae8a29156872f",
+      "contentType": "application/font-woff"
+    },
+    {
+      "source": "https://vendor-cdn.imweb.me/fonts/Arita-buriB.woff",
+      "path": "/assets/fonts/Arita-buriB.woff",
+      "bytes": 2962012,
+      "sha256": "2905a16bfbe1cb7e6cd4f3af25782e56f676ee9f25d7c64ea86a4f184d0f27b7",
+      "contentType": "application/font-woff"
+    },
+    {
+      "source": "https://vendor-cdn.imweb.me/css/arita_buri.css",
+      "path": "/assets/fonts/arita-buri.css",
+      "bytes": 791,
+      "sha256": "c7242f999b63e30be971367e2393e775cb2b73b0fe7730dea60147a6e9ff6b39",
+      "contentType": "text/css"
     }
   ]
 }

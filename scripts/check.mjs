@@ -27,10 +27,11 @@ for (const path of targets) {
   catch { errors.push(`Missing local link or asset: ${path}`); }
 }
 const manifest = JSON.parse(await readFile(resolve(root,'public/assets/manifest.json'),'utf8'));
+const originalSmallIcons = new Set(['/assets/favicon-original.png','/assets/apple-touch-original.png']);
 for (const asset of manifest.assets) {
   try {
     const bytes=await readFile(resolve(root,'public'+asset.path));
-    if(asset.contentType?.startsWith('image/')&&bytes.length<512)errors.push(`Unexpected image placeholder: ${asset.path}`);
+    if(asset.contentType?.startsWith('image/')&&bytes.length<512&&!originalSmallIcons.has(asset.path))errors.push(`Unexpected image placeholder: ${asset.path}`);
     if(createHash('sha256').update(bytes).digest('hex')!==asset.sha256)errors.push(`Asset checksum mismatch: ${asset.path}`);
   } catch { errors.push(`Missing source asset: ${asset.path}`); }
 }
@@ -41,10 +42,12 @@ for(const p of products){
   if(p.hasOption&&!p.options.length)errors.push(`Product ${p.id} has no required options`);
 }
 const contact=pages['contact/index.html'];
-for(const expected of ['name="giwn-contact"','data-netlify="true"','name="form-name"','netlify-honeypot="bot-field"','action="/contact/success/"'])if(!contact.includes(expected))errors.push(`Contact form missing ${expected}`);
+if(!contact.includes('data-ui-only="true"'))errors.push('Contact form must remain a frontend preview');
+if(/data-netlify|action="\/contact\/success/.test(contact))errors.push('Contact preview must not connect to a submission backend');
+for(const html of Object.values(pages))if(!html.includes('/assets/favicon-original.png'))errors.push('Missing original favicon');
 for(const path of ['public/app.js','src/render.mjs','src/cart.mjs','scripts/build.mjs','scripts/dev.mjs']){
   const result=spawnSync(process.execPath,['--check',resolve(root,path)],{encoding:'utf8'});
   if(result.status!==0)errors.push(`${path}: ${result.stderr}`);
 }
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
-else console.log(`Checked ${Object.keys(pages).length} pages, ${targets.size} local targets, ${manifest.assets.length} asset checksums, ${products.length} products and the Netlify form.`);
+else console.log(`Checked ${Object.keys(pages).length} pages, ${targets.size} local targets, ${manifest.assets.length} asset checksums, ${products.length} products and the frontend-only form.`);
