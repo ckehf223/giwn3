@@ -12,6 +12,9 @@ export async function build() {
   await cp(resolve(root, 'public'), destination, { recursive: true });
   await cp(resolve(root, 'src/cart.mjs'), resolve(destination, 'cart.mjs'));
   await cp(resolve(root, 'src/render.mjs'), resolve(destination, 'views.mjs'));
+  for (const name of ['home-view.mjs','store-view.mjs','inner-pages.mjs','product-view.mjs']) {
+    await cp(resolve(root, 'src', name), resolve(destination, name));
+  }
   // Only browser-facing product data is needed for cart rendering.
   await writeFile(resolve(destination, 'products.json'), JSON.stringify(data.products.map(
     ({ id, name, price, originalPrice, images, hasOption, optionName, options, summary, detail }) =>

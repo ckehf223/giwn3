@@ -45,9 +45,16 @@ const contact=pages['contact/index.html'];
 if(!contact.includes('data-ui-only="true"'))errors.push('Contact form must remain a frontend preview');
 if(/data-netlify|action="\/contact\/success/.test(contact))errors.push('Contact preview must not connect to a submission backend');
 for(const html of Object.values(pages))if(!html.includes('/assets/favicon-original.png'))errors.push('Missing original favicon');
-for(const path of ['public/app.js','src/render.mjs','src/cart.mjs','scripts/build.mjs','scripts/dev.mjs']){
+for(const path of ['public/app.js','public/auth.js','public/store.js','public/product.js','public/gallery.js','src/render.mjs','src/home-view.mjs','src/store-view.mjs','src/inner-pages.mjs','src/product-view.mjs','src/cart.mjs','scripts/build.mjs','scripts/dev.mjs']){
   const result=spawnSync(process.execPath,['--check',resolve(root,path)],{encoding:'utf8'});
   if(result.status!==0)errors.push(`${path}: ${result.stderr}`);
+}
+for(const name of ['app.js','views.mjs','home-view.mjs','store-view.mjs','inner-pages.mjs','product-view.mjs','store.js','auth.js','gallery.js','product.js']) {
+  const contents=await readFile(resolve(dist,name),'utf8');
+  for(const match of contents.matchAll(/(?:from\s*|import\s*)['"]\.\/([^'"]+)['"]/g)) {
+    try { await access(resolve(dist,match[1])); }
+    catch { errors.push(`${name}: missing browser module ${match[1]}`); }
+  }
 }
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
 else console.log(`Checked ${Object.keys(pages).length} pages, ${targets.size} local targets, ${manifest.assets.length} asset checksums, ${products.length} products and the frontend-only form.`);

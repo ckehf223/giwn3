@@ -554,6 +554,13 @@
       "bytes": 791,
       "sha256": "c7242f999b63e30be971367e2393e775cb2b73b0fe7730dea60147a6e9ff6b39",
       "contentType": "text/css"
+    },
+    {
+      "path": "/assets/default-profile.png",
+      "contentType": "image/png",
+      "bytes": 3187,
+      "sha256": "364a4dd085d7de554210066021a8c79a2709a17e3dc0078c3dd834dac40b4d0e",
+      "source": "https://giwn3.imweb.me/common/img/default_profile.png"
     }
   ]
 }
