@@ -1,60 +1,59 @@
-import { readFile, access } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
-import { build, root } from './build.mjs';
+import { access, readFile, readdir } from 'node:fs/promises';
+import path from 'node:path';
 
-const pages = await build();
-const errors = [];
-const dist = resolve(root, 'dist');
-const redirects = new Set(['/21']);
-const targets = new Set();
-for (const [filename, html] of Object.entries(pages)) {
-  if (!html.includes('<html lang="ko">')) errors.push(`${filename}: missing Korean language`);
-  if (!html.includes('name="viewport"')) errors.push(`${filename}: missing viewport`);
-  for (const match of html.matchAll(/(?:src|href|action|data-lightbox)="([^"#]+)"/g)) {
-    const value = match[1];
-    if (!value.startsWith('/') || value.startsWith('//')) continue;
-    const pathname = value.split(/[?#]/)[0];
-    if (redirects.has(pathname)) continue;
-    const path = pathname.endsWith('/') || !pathname.split('/').at(-1).includes('.') ? pathname.replace(/\/$/,'')+'/index.html' : pathname;
-    targets.add(path);
-  }
-  if (/(?:onclick=|javascript:|src="https?:)/i.test(html)) errors.push(`${filename}: unexpected platform script or remote image`);
+const root = path.resolve(import.meta.dirname, '..');
+const read = (name) => readFile(path.join(root, name), 'utf8');
+const data = JSON.parse(await read('src/site-data.json'));
+const images = JSON.parse(await read('src/image-manifest.json'));
+const originals = JSON.parse(await read('public/assets/manifest.json'));
+
+// Preserve source images and credits while serving optimized versions.
+for (const asset of originals.assets) {
+  const bytes = await readFile(path.join(root, 'public', asset.path));
+  assert.equal(
+    createHash('sha256').update(bytes).digest('hex'),
+    asset.sha256,
+    `Original changed: ${asset.path}`,
+  );
 }
-for (const path of targets) {
-  try { await access(resolve(dist, '.' + path)); }
-  catch { errors.push(`Missing local link or asset: ${path}`); }
+for (const match of JSON.stringify(data).matchAll(/\/assets\/[^"\s]+\.(?:jpg|png|webp)/g)) {
+  const source = match[0];
+  if (source.includes('logo')) continue;
+  assert.ok(images[source], `Missing optimized image: ${source}`);
+  for (const image of images[source].variants) await access(path.join(root, 'dist', image.src));
 }
-const manifest = JSON.parse(await readFile(resolve(root,'public/assets/manifest.json'),'utf8'));
-const originalSmallIcons = new Set(['/assets/favicon-original.png','/assets/apple-touch-original.png']);
-for (const asset of manifest.assets) {
-  try {
-    const bytes=await readFile(resolve(root,'public'+asset.path));
-    if(asset.contentType?.startsWith('image/')&&bytes.length<512&&!originalSmallIcons.has(asset.path))errors.push(`Unexpected image placeholder: ${asset.path}`);
-    if(createHash('sha256').update(bytes).digest('hex')!==asset.sha256)errors.push(`Asset checksum mismatch: ${asset.path}`);
-  } catch { errors.push(`Missing source asset: ${asset.path}`); }
+for (const product of data.products) {
+  assert.ok(product.summary && product.detail, `Missing product copy: ${product.id}`);
+  assert.ok(!product.hasOption || product.options.length, `Missing product options: ${product.id}`);
 }
-const products=JSON.parse(await readFile(resolve(dist,'products.json'),'utf8'));
-for(const p of products){
-  if(!p.summary||!p.detail)errors.push(`Product ${p.id} has no content`);
-  for(const path of p.images){try{await access(resolve(dist,'.'+path));}catch{errors.push(`Missing product image: ${path}`);}}
-  if(p.hasOption&&!p.options.length)errors.push(`Product ${p.id} has no required options`);
+const html = await read('dist/index.html');
+assert.match(html, /<html lang="ko">/);
+assert.match(html, /name="viewport"/);
+assert.match(html, /\/static\/.*\.js/);
+assert.match(html, /favicon-original\.png/);
+for (const match of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g))
+  await access(path.join(root, 'dist', match[1]));
+const config = await read('netlify.toml');
+assert.match(config, /from = "\/\*"\s+to = "\/index.html"\s+status = 200/);
+assert.match(config, /max-age=31536000, immutable/);
+assert.match(config, /max-age=0, must-revalidate/);
+const contact = await read('src/pages/ContactPage.jsx');
+assert.match(contact, /data-ui-only="true"/);
+assert.doesNotMatch(contact, /data-netlify|fetch\(/);
+for (const name of (await readdir(path.join(root, 'dist/static'))).filter((name) =>
+  name.endsWith('.css'),
+)) {
+  const css = await read(`dist/static/${name}`);
+  assert.doesNotMatch(
+    css,
+    /Arita-buri\w+\.woff["')]/,
+    'Full Korean fonts should not be downloaded',
+  );
+  for (const match of css.matchAll(/url\(["']?(\/(?:media|assets)\/[^"')]+)["']?\)/g))
+    await access(path.join(root, 'dist', match[1]));
 }
-const contact=pages['contact/index.html'];
-if(!contact.includes('data-ui-only="true"'))errors.push('Contact form must remain a frontend preview');
-if(/data-netlify|action="\/contact\/success/.test(contact))errors.push('Contact preview must not connect to a submission backend');
-for(const html of Object.values(pages))if(!html.includes('/assets/favicon-original.png'))errors.push('Missing original favicon');
-for(const path of ['public/app.js','public/auth.js','public/store.js','public/product.js','public/gallery.js','src/render.mjs','src/home-view.mjs','src/store-view.mjs','src/inner-pages.mjs','src/product-view.mjs','src/cart.mjs','scripts/build.mjs','scripts/dev.mjs']){
-  const result=spawnSync(process.execPath,['--check',resolve(root,path)],{encoding:'utf8'});
-  if(result.status!==0)errors.push(`${path}: ${result.stderr}`);
-}
-for(const name of ['app.js','views.mjs','home-view.mjs','store-view.mjs','inner-pages.mjs','product-view.mjs','store.js','auth.js','gallery.js','product.js']) {
-  const contents=await readFile(resolve(dist,name),'utf8');
-  for(const match of contents.matchAll(/(?:from\s*|import\s*)['"]\.\/([^'"]+)['"]/g)) {
-    try { await access(resolve(dist,match[1])); }
-    catch { errors.push(`${name}: missing browser module ${match[1]}`); }
-  }
-}
-if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
-else console.log(`Checked ${Object.keys(pages).length} pages, ${targets.size} local targets, ${manifest.assets.length} asset checksums, ${products.length} products and the frontend-only form.`);
+console.log(
+  `Checked ${originals.assets.length} original assets, ${Object.keys(images).length} optimized images, React bundles, fonts, routes, cache rules and contact preview.`,
+);

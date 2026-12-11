@@ -3,13 +3,31 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "GIWN — Know Your Energy. Wear Your Balance.",
-  "engines": { "node": ">=22" },
+  "description": "GIWN — React pages and components",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "start": "node scripts/dev.mjs",
-    "build": "node scripts/build.mjs",
+    "predev": "node scripts/optimize-images.mjs && node scripts/optimize-fonts.mjs",
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "start": "npm run dev",
+    "prebuild": "node scripts/optimize-images.mjs && node scripts/optimize-fonts.mjs",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
     "check": "node scripts/check.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "fonteditor-core": "^2.6.3",
+    "sharp": "0.35.6",
+    "vite": "8.4.2"
   }
 }

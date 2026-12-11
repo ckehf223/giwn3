@@ -6,3 +6,8 @@ dist/
 !.env.example
 .netlify/
 test-results/
+playwright-report/
+.cache/
+public/media/
+src/image-manifest.json
+src/styles/fonts.generated.css

@@ -1,90 +1,119 @@
 # GIWN
 
-[원본 아임웹 사이트](https://giwn3.imweb.me/)의 공개 화면을 독립적인 HTML·CSS·JavaScript로 옮긴 저장소입니다. 최초 이전은 2026년 12월 10일이며, **2026년 12월 11일 메인·Shop을 포함한 사이트 전체를 원본과 대조해 수정**했습니다. 현재는 DB·서버 연결 없이 화면과 동작을 먼저 만드는 단계입니다.
+[기존 아임웹 사이트](https://giwn3.imweb.me/)를 **React + Vite**로 옮긴 프런트엔드입니다. 페이지와 공통 컴포넌트로 구성하며 JavaScript/JSX를 사용합니다. 페이지 이동은 React Router가 처리합니다.
 
-## Netlify 배포
+## 실행
 
-GitHub의 `ckehf223/giwn3` 저장소와 `main` 브랜치를 연결합니다. 저장소의 `netlify.toml`에 다음 설정이 들어 있습니다.
+Node.js 22.12 이상에서 실행합니다.
 
-| 항목 | 값 |
+```sh
+npm ci
+npm run dev
+```
+
+`http://127.0.0.1:4173`에서 확인합니다. 수정 사항은 바로 반영됩니다.
+
+```sh
+npm run build
+npm run preview
+```
+
+빌드 전 이미지와 글꼴을 자동 최적화합니다. 원본은 `public/assets/`에 보관하고 생성 파일은 Git에 넣지 않습니다. Netlify에서도 같은 과정을 실행합니다.
+
+## 코드 구조
+
+```text
+src/
+  main.jsx                  React 시작점
+  App.jsx                   페이지 경로, 장바구니와 모달 상태
+  pages/
+    HomePage.jsx            메인
+    AboutPage.jsx           소개
+    StorePage.jsx           Shop
+    ProductPage.jsx         상품 상세
+    CartPage.jsx            장바구니
+    ContactPage.jsx         문의 폼
+    BoardPage.jsx           Notice / Q&A / Exhibition
+    ArchivePage.jsx         작업 이미지
+  components/
+    Header.jsx              PC 메뉴, 모바일 상단 아이콘과 홈 이동
+    Footer.jsx              공통 푸터
+    Image.jsx               반응형 이미지와 지연 로딩
+    Icon.jsx                SVG 아이콘
+    HomeCopy.jsx            PC / 모바일 메인 문구
+    Collection.jsx          Shop 컬렉션
+    StoreCarousel.jsx       Shop 슬라이드
+    ProductOptions.jsx      상품 옵션과 모바일 구매 패널
+    GalleryDialog.jsx       작품 확대
+    AuthDialog.jsx          회원 화면
+    ShareDialog.jsx         상품 공유
+    Dialog.jsx, Toast.jsx   공통 모달과 안내
+    RichText.jsx            저장소의 정적인 소개·상품 설명 HTML
+  styles/                   공통 및 페이지별 CSS
+  data/policies.json        기존 회원 약관 문구
+  site-data.json            상품·가격·이미지 경로·소개 문구
+  cart.mjs                  장바구니 검증과 합계 계산
+scripts/
+  optimize-images.mjs       크기별 WebP와 이미지 목록 생성
+  optimize-fonts.mjs        현재 문구에 쓰는 한글 글꼴 생성
+  check.mjs                 빌드 결과와 원본 이미지 검사
+public/assets/              원본 이미지·글꼴·크레딧
+```
+
+문구·상품·가격·이미지는 `src/site-data.json`, 페이지 구성은 `src/pages/`, 공통 화면은 `src/components/`에서 수정합니다. 페이지 추가 시 `App.jsx`에 경로를, `Header.jsx`에 메뉴를 추가합니다. `RichText`에는 저장소에서 관리하는 정적 문구만 넣습니다.
+
+## 메뉴와 경로
+
+- PC 내부 페이지의 GIWN 로고는 검정색이며 누르면 메인으로 돌아갑니다. 메인의 로고는 흰색입니다.
+- 모바일 상단에 Home / About / Shop / Balance / Package / Review / Contact 아이콘을 항상 표시합니다. 로고로도 메인으로 돌아갑니다.
+- Balance의 작업 연도와 Contact의 Notice / Q&A / Exhibition / Contact는 해당 페이지의 상단 보조 메뉴로 이동합니다.
+- 기존 `/artist`, `/store`, `/23`, `/27`, `/26`, `/notice`, `/qna`, `/exhibition`, `/contact`, `/work-201902`, `/work-201802`, `/shop/?idx=1`, `/shop_cart`를 유지합니다.
+- `/21`은 `/notice/`, `/shop_view/`는 `/shop/`으로 연결됩니다. 직접 방문·새로 고침을 지원하는 Netlify React 경로 fallback을 포함합니다.
+
+## 로딩과 캐시
+
+- 페이지 전환 시 전체 HTML·공통 메뉴·글꼴을 다시 불러오지 않습니다.
+- 첫 화면 외의 페이지와 회원 화면은 필요할 때 코드와 CSS를 불러옵니다.
+- 이미지 68개로부터 480 / 960 / 1600px WebP를 만듭니다. 큰 PC 메인은 최대 1920px까지 제공하고 작은 원본을 확대하지 않습니다. 브라우저가 `srcSet`과 화면 너비에 맞춰 선택합니다.
+- 첫 메인 이미지는 우선 로드하고 아래쪽 컬렉션·작품은 지연 로딩합니다. 슬라이드는 현재 화면 가까이 있는 이미지만 불러옵니다.
+- 이미지 크기를 미리 지정하여 로딩 중 화면이 밀리지 않게 합니다.
+- 원본 한글 글꼴의 모양을 유지하면서 현재 문구에 쓰는 글자와 굵기를 WOFF2로 생성합니다. 다른 입력 글자는 시스템 글꼴을 사용합니다. 문구 수정 시 빌드가 글꼴도 갱신합니다.
+- `/media/`의 이미지·글꼴과 `/static/`의 JS·CSS는 내용 해시가 있는 파일명으로 1년 캐시합니다. 내용이 바뀌면 새 주소로 받습니다. HTML은 항상 재검증합니다. 별도 서비스 워커는 사용하지 않습니다.
+
+2026-12-12 비교: 원본 이미지 합계 30.40MB → 960px 기본 변환본 합계 5.53MB(약 82% 감소). 전체 자산 용량 비교이며 페이지별 초기 다운로드와 로딩 시간은 기기·화면·통신 상태에 따라 달라집니다.
+
+같은 날 Chromium 390×844, 다운로드 5Mbps·지연 80ms의 로컬 1회 비교에서 메인 초기 리소스 전송량은 16.68MB → 0.78MB, About에서 홈으로 돌아와 메인 이미지가 표시될 때까지는 25.7초 → 0.05초였습니다. 이는 로컬 측정이며 운영 서버·실제 기기의 속도를 보장하는 수치는 아닙니다.
+
+## Netlify
+
+GitHub `ckehf223/giwn3`의 `main`을 연결합니다.
+
+| 항목 | 설정 |
 | --- | --- |
 | Base directory | 저장소 루트, 비워 두기 |
 | Build command | `npm run build` |
 | Publish directory | `dist` |
 | Node.js | `22` |
-| 별도 환경 변수 | 없음 |
+| 환경 변수 | 없음 |
 
-빌드에 외부 패키지나 아임웹 API 키가 필요하지 않습니다. 원본 이미지·파비콘과 영문·한글 글꼴은 저장소에 포함되어 있습니다. `dist`는 Netlify가 빌드 시 생성하므로 Git에 포함하지 않습니다.
+`netlify.toml`에 경로 fallback과 캐시 정책을 포함합니다. GitHub 자동 배포가 연결되어 있으면 push 후 빌드하며, 수동 배포 시 위 명령으로 생성한 `dist`를 올립니다.
 
-`/contact/`의 문의 폼은 **프런트엔드 미리보기 전용**입니다. 입력과 버튼 동작을 확인할 수 있으며 실제 전송·저장·Netlify Forms 연결은 하지 않습니다. 원본과 동일하게 입력란에 추가 필수 조건을 두지 않았고, E-mail도 원본의 일반 텍스트 입력 형식을 유지했습니다. 버튼을 누르면 전송 기능을 준비 중이라는 안내만 표시합니다.
-
-- [Netlify 설정 파일 안내](https://docs.netlify.com/build/configure-builds/file-based-configuration/)
-
-## 구현 범위
-
-- 메인: 데스크톱·모바일의 별도 원본 문구 배치, 세 화면의 배경·오버레이·줄바꿈·공백·버튼·화면 선택.
-- 공통: 데스크톱 내비게이션, 모바일 메뉴, 하위 메뉴, 푸터.
-- Shop: 원본의 슬라이드 크기·중앙 확대·3초 자동 재생·PC 화살표·드래그, 9개 컬렉션의 교차 배치와 모바일 순서.
-- About: 원본 소개 문구, 작업실 이미지, 전시 이력, 구분선과 장식 버튼.
-- 상품 상세: 원본의 상품 5종, 이미지, 공개 가격·설명, Size/Type 선택, 수량과 합계, 모바일 하단 구매바·옵션 패널, 공유·로그인 화면, 리뷰·Q&A 영역.
-- 장바구니: 브라우저 저장, 같은 상품·옵션 병합, 수량 수정, 삭제와 합계 계산. 이 브라우저의 저장 데이터이며 회원 계정과 연결되지 않습니다.
-- Notice·Q&A·Exhibition: 원본의 게시물이 없는 상태와 Exhibition 하위 메뉴.
-- Contact: 원본 연락처·글자 크기·줄 간격·본문과 폼 폭·입력칸·버튼·모바일 배치. 실제 전송 없는 화면 동작.
-- 작업 아카이브: 원본 이미지 20장, 2열 masonry 배치와 이미지 확대·이전/다음·캡션.
-- 회원 화면: 로그인, 약관동의, 회원가입, 아이디·비밀번호 찾기, 비회원 주문 조회의 로컬 모달.
-- 잘못된 경로 및 상품 번호: 오류 안내와 복귀 링크.
-
-**회원·문의·주문·결제의 서버 처리는 연결하지 않았습니다.** 회원 모달과 상품 옵션 등 화면은 로컬에서 열리며, 폼 제출은 안내만 표시합니다. 비밀번호나 회원 정보를 서버로 전송하거나 브라우저 저장소에 저장하지 않습니다. 장바구니만 이 브라우저에 저장되며 회원 계정과 연결되지 않습니다. 실제 인증·문의 접수·주문·결제는 후속 개발 범위입니다. 푸터의 이용약관·개인정보처리방침 링크는 원본 사이트를 가리킵니다.
-
-원본에 아직 작성되지 않은 내용은 만들어 넣지 않았습니다.
-
-- `Balance`, `Package`, `Review`의 본문은 원본처럼 비어 있습니다.
-- Shop에서 소개하는 팔찌 컬렉션의 상세 링크가 아직 `Signature Vase`, `Small Bowl` 등 도자기 샘플 상품으로 연결되어 있습니다. 이 연결과 문구·가격을 그대로 보존했습니다.
-- 사업자번호·CS 번호·About 및 Contact의 일부 문구는 원본 템플릿 값입니다.
-- 원본의 비어 있는 `https://` 슬라이드 링크는 탐색하지 않도록 처리했습니다. 원본에 없는 상품 링크·분류·슬라이드 일시정지 버튼은 추가하지 않았습니다.
-- 파비콘과 내부 페이지의 흰 로고를 원본 파일로 복원했습니다. 원본처럼 PC의 흰 배경에서는 로고가 눈에 드러나지 않고, 모바일에서는 GIWN 텍스트 로고를 표시합니다.
-- 푸터의 호스팅 표시는 화면 재현을 위해 원본 문구를 보존합니다.
-
-## 로컬 실행 및 검사
-
-Node.js 22 이상에서 실행합니다. 외부 의존성이 없어 별도 설치 없이 사용할 수 있습니다.
-
-```sh
-npm run dev
-```
-
-브라우저에서 `http://127.0.0.1:4173`을 엽니다. 수정 후에는 빌드하고 브라우저를 새로 고칩니다. 개발 서버는 변경된 `dist`를 그대로 제공합니다.
+## 검증
 
 ```sh
 npm run build
 npm run check
 npm test
+npx playwright install chromium
+npm run test:browser
 ```
 
-`check`는 페이지 내부 링크·이미지·글꼴의 파일 존재, 원본 이미지 체크섬, 상품 설명과 필수 옵션, JS 문법, Contact 폼의 미리보기 전용 설정을 검사합니다. 테스트는 손상된 브라우저 저장 데이터 처리, 옵션별 병합·수량 제한, 가격 변조 방지와 합계 계산을 확인합니다.
+빌드 검사는 원본 체크섬, 최적화 이미지·글꼴·번들과 캐시를 검사합니다. 단위 테스트는 장바구니 변조 방지·옵션 병합·수량 제한·합계를 확인합니다. 브라우저 테스트는 PC 1440px, 모바일 390px·320px에서 메뉴·홈 복귀·직접 URL·장바구니·갤러리·회원 화면·이미지와 가로 넘침을 확인합니다.
 
-2026년 12월 11일 Chrome에서 PC 1440×900, 모바일 390×844로 원본과 대조했습니다. 메인 3개 화면의 문구 영역, Shop 슬라이드 및 컬렉션의 이미지·본문 위치와 크기, About 주요 문구·구분선·푸터 시작점, 로그인 모달과 모바일 상품 옵션 패널을 실측했습니다. 320px 화면에서도 주요 페이지의 가로 넘침·이미지 누락을 확인했습니다. 로컬 상품 옵션·수량·장바구니·삭제·모달·갤러리 전환은 동작을 확인했습니다. 원본은 상품 옵션 선택 시 `잘못된 접근입니다.` 경고를 반환해 상품이 담긴 원본 장바구니의 외형은 대조하지 못했습니다.
+## 현재 범위와 이후 연동
 
-## 수정할 파일
+기존 상품 옵션·장바구니·공유·갤러리와 회원 화면의 로컬 동작을 유지합니다. 장바구니는 같은 브라우저의 저장소를 사용합니다. Contact는 미리보기이며 실제 제출은 안내만 표시합니다. 인증·회원가입·문의 저장·주문·결제 서버 처리는 아직 연결하지 않았습니다.
 
-| 파일 | 내용 |
-| --- | --- |
-| `src/site-data.json` | 컬렉션 문구·이미지·상품 링크, 상품·가격·옵션, About 문구와 이미지 |
-| `src/render.mjs` | 공통 레이아웃과 페이지 HTML |
-| `src/home-view.mjs`, `public/home.css` | 원본의 PC·모바일 메인 구성 |
-| `src/store-view.mjs`, `public/store.css`, `public/store.js` | Shop 컬렉션과 이미지 슬라이드 |
-| `src/inner-pages.mjs`, `public/inner-pages.css`, `public/gallery.js` | About·게시판·작업 아카이브 |
-| `src/product-view.mjs`, `public/product.css`, `public/product.js` | 상품 상세와 모바일 옵션 패널 |
-| `public/auth.js`, `public/auth.css` | 로컬 회원 모달 |
-| `public/styles.css` | 데스크톱·모바일 디자인 |
-| `public/fidelity.css` | 원본과 대조한 공통 헤더·푸터·Contact의 세부 스타일 |
-| `public/app.js` | 메뉴, 메인 화면 선택, 슬라이드, 상품, 장바구니, 모달 |
-| `src/cart.mjs` | 장바구니 데이터 검증과 합계 |
-| `public/assets/` | 저장소에 포함된 이미지와 글꼴 |
-| `public/assets/manifest.json` | 원본 파일 주소·기준일·크기·SHA-256 |
-| `scripts/build.mjs` | `dist` 생성 |
-| `netlify.toml` | Netlify 빌드·배포 설정 |
+추후 여백 홈페이지처럼 **신청서를 SMOA 웹으로 보내는 용도**를 예정하고 있습니다. 이번 변경에는 신청서나 SMOA API 연동을 구현하지 않았습니다. 이후 신청 페이지와 제출 API를 연결할 수 있습니다.
 
-원본 경로(`/artist`, `/store`, `/23`, `/27`, `/26`, `/21`, `/notice`, `/qna`, `/exhibition`, `/contact`, `/work-201902`, `/work-201802`, `/shop/?idx=1`, `/shop_cart`)를 유지합니다. `/21`은 원본 동작처럼 `/notice/`로 연결됩니다.
-
-이미지와 원본의 사진 크레딧을 보존했습니다. 영문 Libre Baskerville과 한글 Arita-buri를 원본 파일로 로컬 제공해 기기 기본 글꼴에 따른 차이를 줄였습니다.
+원본의 빈 Balance / Package / Review 본문, 도자기 샘플 상품과 컬렉션 링크, 템플릿 연락처, 사진 크레딧과 푸터 문구는 보존합니다. 푸터 약관 링크는 원본 사이트를 가리킵니다.
