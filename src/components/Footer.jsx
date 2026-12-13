@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { instagramUrl } from '../links.mjs';
 
 export default function Footer() {
   return (
@@ -9,7 +10,7 @@ export default function Footer() {
         </div>
         <div className="mobile-footer-spacer footer-spacer-top" aria-hidden="true"></div>
         <div className="mobile-footer-widget social-links">
-          <Link to="/#">Instagram</Link>
+          <a href={instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
           <span>Behance</span>
           <Link to="/#">Vimeo</Link>
         </div>

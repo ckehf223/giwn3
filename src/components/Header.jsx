@@ -1,9 +1,9 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import Icon from './Icon';
+import { instagramUrl } from '../links.mjs';
 
 const navigation = [
-  { label: 'About', path: '/artist/', icon: 'about' },
-  { label: 'Shop', path: '/store/', icon: 'shop' },
+  { label: 'Object', path: '/store/', icon: 'object' },
   {
     label: 'Balance',
     path: '/23/',
@@ -15,31 +15,29 @@ const navigation = [
   },
   { label: 'Package', path: '/27/', icon: 'package' },
   { label: 'Review', path: '/26/', icon: 'review' },
-  {
-    label: 'Contact',
-    path: '/contact/',
-    icon: 'contact',
-    children: [
-      ['Notice', '/notice/'],
-      ['Q&A', '/qna/'],
-      ['Exhibition', '/exhibition/'],
-      ['Contact', '/contact/'],
-    ],
-  },
 ];
 const mobileNavigation = [{ label: 'Home', path: '/', icon: 'home' }, ...navigation];
+const boardNavigation = [
+  ['Notice', '/notice/'],
+  ['Q&A', '/qna/'],
+  ['Exhibition', '/exhibition/'],
+];
 
-export default function Header({ count, openAuth }) {
+export default function Header() {
   const location = useLocation();
   const pathname = location.pathname.replace(/\/?$/, '/');
   const isHome = pathname === '/';
   const section = pathname.startsWith('/work-')
     ? 'Balance'
-    : ['/notice/', '/qna/', '/exhibition/'].includes(pathname)
-      ? 'Contact'
-      : pathname.startsWith('/shop') && pathname !== '/shop_cart/'
-        ? 'Shop'
-        : '';
+    : pathname.startsWith('/shop') && pathname !== '/shop_cart/'
+      ? 'Object'
+      : '';
+  const sectionNavigation =
+    pathname.startsWith('/work-') || pathname === '/23/'
+      ? navigation.find((item) => item.label === 'Balance').children
+      : boardNavigation.some(([, path]) => path === pathname)
+        ? boardNavigation
+        : [];
   return (
     <>
       <a className="skip-link" href="#main">
@@ -84,31 +82,23 @@ export default function Header({ count, openAuth }) {
               ))}
             </ul>
           </nav>
-          <div className="account-nav">
-            <button type="button" onClick={() => openAuth('login')}>
-              Login
-            </button>
-            <span>/</span>
-            <button type="button" onClick={() => openAuth('join')}>
-              Join
-            </button>
-            <span>/</span>
-            <Link to="/shop_cart/">
-              Cart
-              <span className="cart-count" hidden={!count}>
-                {count}
-              </span>
-            </Link>
-          </div>
-          <div className="mobile-account-links">
-            <button onClick={() => openAuth('login')} type="button" aria-label="로그인">
-              <Icon name="about" />
-            </button>
-            <Link to="/shop_cart/" aria-label="장바구니">
-              <Icon name="shop" />
-              <span className="mobile-cart-count" hidden={!count}>
-                {count}
-              </span>
+          <div className="header-actions">
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="인스타그램 @giwn.object (새 창)"
+            >
+              <Icon name="instagram" />
+              <span>Instagram</span>
+            </a>
+            <Link
+              to="/apply/"
+              aria-label="신청서"
+              aria-current={pathname === '/apply/' ? 'page' : undefined}
+            >
+              <Icon name="application" />
+              <span>신청서</span>
             </Link>
           </div>
         </div>
@@ -124,22 +114,13 @@ export default function Header({ count, openAuth }) {
             </Link>
           ))}
         </nav>
-        {!isHome && (
+        {sectionNavigation.length > 0 && (
           <nav className="mobile-section-nav" aria-label="하위 페이지 메뉴">
-            {pathname.startsWith('/work-') || pathname.startsWith('/23')
-              ? navigation[2].children.map(([label, path]) => (
-                  <NavLink to={path} key={path}>
-                    {label}
-                  </NavLink>
-                ))
-              : ['/contact/', '/notice/', '/qna/', '/exhibition/'].includes(pathname)
-                ? navigation[5].children.map(([label, path]) => (
-                    <NavLink to={path} key={path}>
-                      <Icon name={label === 'Q&A' ? 'qna' : label.toLowerCase()} />
-                      {label}
-                    </NavLink>
-                  ))
-                : null}
+            {sectionNavigation.map(([label, path]) => (
+              <NavLink to={path} key={path}>
+                {label}
+              </NavLink>
+            ))}
           </nav>
         )}
       </header>

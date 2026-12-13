@@ -12,13 +12,13 @@ test('page navigation keeps the document and provides visible home access', asyn
     window.navigationMarker = 'same-document';
   });
   const nav = page.locator(info.project.name === 'desktop' ? '.desktop-nav' : '.mobile-page-nav');
+  await expect(page.locator('.site-header').getByRole('link', { name: /^(About|Contact|Shop)$/ })).toHaveCount(0);
+  await expect(page.locator('.header-actions').getByRole('link', { name: '인스타그램 @giwn.object (새 창)' })).toHaveAttribute('href', 'https://www.instagram.com/giwn.object/');
   for (const [name, path] of [
-    ['About', '/artist/'],
-    ['Shop', '/store/'],
+    ['Object', '/store/'],
     ['Balance', '/23/'],
     ['Package', '/27/'],
     ['Review', '/26/'],
-    ['Contact', '/contact/'],
   ]) {
     const link = nav.getByRole('link', { name, exact: true }).first();
     await expect(link).toBeVisible();
@@ -28,12 +28,13 @@ test('page navigation keeps the document and provides visible home access', asyn
     await expect(link).toHaveAttribute('aria-current', 'page');
     expect(await page.evaluate(() => window.navigationMarker)).toBe('same-document');
   }
+  await nav.getByRole('link', { name: 'Balance', exact: true }).click();
   await page
     .locator(info.project.name === 'desktop' ? '.desktop-nav .subnav' : '.mobile-section-nav')
-    .getByRole('link', { name: 'Notice', exact: true })
+    .getByRole('link', { name: '2019.2', exact: true })
     .click();
-  await expect(page.getByRole('heading', { name: 'Notice', exact: true })).toBeVisible();
-  await expect(nav.getByRole('link', { name: 'Contact', exact: true }).first()).toHaveAttribute(
+  await expect(page.locator('.archive-card')).toHaveCount(20);
+  await expect(nav.getByRole('link', { name: 'Balance', exact: true })).toHaveAttribute(
     'aria-current',
     'page',
   );
@@ -56,6 +57,7 @@ test('responsive pages, optimized images and no horizontal overflow', async ({ p
     '/store/',
     '/artist/',
     '/contact/',
+    '/apply/',
     '/notice/',
     '/qna/',
     '/exhibition/',
@@ -85,9 +87,10 @@ test('responsive pages, optimized images and no horizontal overflow', async ({ p
       }
     }
     await mkdir(`.cache/ui/${info.project.name}`, { recursive: true });
-    if (['/', '/store/', '/contact/'].includes(path))
+    if (['/', '/store/', '/apply/'].includes(path))
       await page.screenshot({
         path: `.cache/ui/${info.project.name}/${path === '/' ? 'home' : path.split('/')[1]}.png`,
+        fullPage: path === '/apply/',
       });
   }
   expect(failures).toEqual([]);
@@ -138,33 +141,52 @@ test('gallery navigation, closing, and return to home', async ({ page }) => {
   await expect(page.locator('.hero-panel').first()).toBeVisible();
 });
 
-test('contact preview and account views remain usable without sending data', async ({
-  page,
-}, info) => {
+test('application preview opens from the header without sending data', async ({ page }) => {
   const posts = [];
   page.on('request', (request) => {
     if (request.method() === 'POST') posts.push(request.url());
   });
+  await page.goto('/');
+  await page.locator('.header-actions').getByRole('link', { name: '신청서', exact: true }).click();
+  await expect(page).toHaveURL(/\/apply\/$/);
+  await expect(page).toHaveTitle('신청서 — GIWN');
+  await expect(page.getByRole('heading', { name: '신청서', exact: true })).toBeVisible();
+  await page.getByLabel('이름 (필수)', { exact: true }).fill('테스트');
+  await page.getByLabel('연락처 (필수)', { exact: true }).fill('010-0000-0000');
+  await page.getByLabel('이메일 (선택)', { exact: true }).fill('preview@example.com');
+  await page.getByLabel('신청 분야 (필수)', { exact: true }).selectOption('object');
+  await page.getByLabel('신청 내용 (필수)', { exact: true }).fill('신청서 화면 확인');
+  await page.getByLabel('추가 요청사항 (선택)', { exact: true }).fill('추가 항목 확인');
+  await expect(page.getByRole('button', { name: '신청하기 · 준비 중' })).toBeDisabled();
+  await expect(page.locator('#application-status')).toContainText('현재 신청 접수를 준비 중입니다.');
   await page.goto('/contact/');
-  await page.getByLabel('Name', { exact: true }).fill('테스트');
-  await page.getByLabel('E-mail', { exact: true }).fill('preview');
-  await page.locator('.contact-form').getByRole('button', { name: 'Contact', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('문의 전송 기능을 준비 중입니다.');
-  await page
-    .getByRole('button', {
-      name: info.project.name === 'desktop' ? 'Login' : '로그인',
-      exact: true,
-    })
-    .click();
-  await page.getByRole('button', { name: '회원가입', exact: true }).click();
-  await expect(page.getByRole('dialog')).toContainText('약관동의');
-  await page
-    .getByLabel('이용약관, 개인정보 수집 및 이용에 모두 동의합니다.', { exact: true })
-    .check();
-  await page.getByRole('button', { name: '다음', exact: true }).click();
-  await expect(page.getByRole('dialog')).toContainText('회원가입');
-  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/\/apply\/$/);
+  await expect(page.locator('.application-page')).toBeVisible();
   expect(posts).toEqual([]);
+});
+
+test('mobile hero images begin below the navigation on entry and panel links', async ({ page }, info) => {
+  test.skip(info.project.name === 'desktop', 'Mobile header layout');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveClass(/home-page/);
+  const header = page.locator('.site-header');
+  const firstImage = page.locator('.hero-background').first();
+  const headerBounds = await header.boundingBox();
+  const imageBounds = await firstImage.boundingBox();
+  expect(imageBounds.y).toBeGreaterThanOrEqual(headerBounds.y + headerBounds.height);
+  expect(imageBounds.y + imageBounds.height).toBeCloseTo(page.viewportSize().height, 0);
+  for (const [name, id] of [['두 번째 화면', 'balance'], ['세 번째 화면', 'element']]) {
+    await page.locator(`.panel-nav a[href="#${id}"]`).click();
+    await expect.poll(async () => {
+      const bounds = await page.locator(`#${id} .hero-background`).boundingBox();
+      return bounds.y;
+    }, name).toBeCloseTo(headerBounds.height, 0);
+  }
+  await page.locator('.header-actions').getByRole('link', { name: '신청서', exact: true }).click();
+  await expect(page.locator('.application-page')).toBeVisible();
+  await page.getByRole('link', { name: 'GIWN 홈' }).click();
+  await expect.poll(async () => (await firstImage.boundingBox()).y).toBeCloseTo(headerBounds.height, 0);
 });
 
 test('carousel loops and browser back restores the previous page', async ({ page }, info) => {
@@ -188,9 +210,10 @@ test('carousel loops and browser back restores the previous page', async ({ page
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1400);
   await page
     .locator(info.project.name === 'desktop' ? '.desktop-nav' : '.mobile-page-nav')
-    .getByRole('link', { name: 'About', exact: true })
+    .getByRole('link', { name: 'Package', exact: true })
     .click();
-  await expect(page.locator('.about-page')).toBeVisible();
+  await expect(page).toHaveURL(/\/27\/$/);
+  await expect(page.locator('main[aria-label="Package"]')).toBeAttached();
   await page.goBack();
   await expect(page.locator('.store-page')).toBeVisible();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1400);
@@ -200,6 +223,10 @@ test('direct URLs, legacy redirect, missing page and HTTP image cache', async ({
   page,
   request,
 }) => {
+  await page.goto('/artist/');
+  await expect(page).toHaveURL('http://127.0.0.1:4173/');
+  await expect(page.locator('.hero-panel').first()).toBeVisible();
+  await expect(page.locator('a[href="/artist/"]')).toHaveCount(0);
   await page.goto('/21');
   await expect(page.getByRole('heading', { name: 'Notice', exact: true })).toBeVisible();
   await page.goto('/shop_view/?idx=5');

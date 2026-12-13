@@ -6,7 +6,6 @@ const links = [
   ['Notice', '/notice/'],
   ['Q&A', '/qna/'],
   ['Exhibition', '/exhibition/'],
-  ['Contact', '/contact/'],
 ];
 export default function BoardPage({ kind, openAuth }) {
   const title = { notice: 'Notice', qna: 'Q&A', exhibition: 'Exhibition' }[kind];
@@ -16,7 +15,7 @@ export default function BoardPage({ kind, openAuth }) {
         <h1>{title}</h1>
       </div>
       {kind === 'exhibition' && (
-        <nav className="board-submenu" aria-label="Contact 하위 메뉴">
+        <nav className="board-submenu" aria-label="게시판 메뉴">
           <ul>
             {links.map(([label, path]) => (
               <li key={path} className={label === title ? 'active' : ''}>

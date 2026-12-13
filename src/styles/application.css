@@ -1,0 +1,141 @@
+.application-page {
+  width: min(760px, calc(100% - 60px));
+  margin: 0 auto;
+  padding: 80px 0 100px;
+  color: #404040;
+}
+.application-heading {
+  padding-bottom: 38px;
+}
+.application-eyebrow {
+  font: 11px/1.6 Arial, sans-serif;
+  letter-spacing: 2px;
+  color: #858585;
+}
+.application-heading h1 {
+  margin: 14px 0 18px;
+  font-size: 36px;
+}
+.application-heading > p:last-child {
+  color: #777;
+  line-height: 1.8;
+}
+.application-status {
+  padding: 18px 20px;
+  background: #f6f6f4;
+  border-left: 2px solid #a8a99f;
+  color: #63645e;
+  line-height: 1.8;
+}
+.application-form fieldset {
+  min-width: 0;
+  margin: 42px 0 0;
+  padding: 0 0 38px;
+  border: 0;
+  border-bottom: 1px solid #e8e8e4;
+}
+.application-form legend {
+  width: 100%;
+  padding: 0;
+  font-size: 20px;
+}
+.application-form legend > span {
+  margin-right: 12px;
+  font: 11px/1.6 Arial, sans-serif;
+  color: #999;
+}
+.application-section-note {
+  margin: 10px 0 26px;
+  font-size: 12px;
+  color: #777;
+}
+.application-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.application-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+}
+.application-field-wide {
+  grid-column: 1 / -1;
+}
+.application-required,
+.application-optional {
+  margin-left: 4px;
+  font-size: 11px;
+  color: #777;
+}
+.application-field input,
+.application-field select,
+.application-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #deded9;
+  border-radius: 0;
+  background: #fff;
+  color: #404040;
+  font: 14px/1.6 var(--sans);
+}
+.application-field input,
+.application-field select {
+  min-height: 50px;
+}
+.application-field textarea {
+  resize: vertical;
+}
+.application-field input::placeholder,
+.application-field textarea::placeholder {
+  color: #92928c;
+}
+.application-submit-area {
+  margin-top: 32px;
+  text-align: center;
+}
+.application-submit-area p {
+  margin-bottom: 20px;
+  font-size: 12px;
+  color: #777;
+}
+.application-submit-area button {
+  min-width: 240px;
+  min-height: 52px;
+  padding: 14px 24px;
+  background: #e8e8e4;
+  color: #676760;
+  opacity: 1;
+}
+@media (max-width: 991px) {
+  .application-page {
+    width: calc(100% - 40px);
+    padding: 40px 0 64px;
+  }
+  .application-heading {
+    padding-bottom: 26px;
+  }
+  .application-heading h1 {
+    font-size: 30px;
+  }
+  .application-form fieldset {
+    margin-top: 32px;
+    padding-bottom: 30px;
+  }
+  .application-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .application-field input,
+  .application-field select,
+  .application-field textarea {
+    font-size: 16px;
+  }
+  .application-submit-area button {
+    width: 100%;
+    min-width: 0;
+  }
+}

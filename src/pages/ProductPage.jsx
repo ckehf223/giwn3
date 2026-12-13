@@ -23,7 +23,7 @@ export default function ProductPage({ addToCart, openAuth, notify }) {
       <main id="main" className="message-page">
         <h1>상품을 찾을 수 없습니다.</h1>
         <Link className="button" to="/store/">
-          Shop으로 돌아가기
+          Object로 돌아가기
         </Link>
       </main>
     );
@@ -198,8 +198,8 @@ export default function ProductPage({ addToCart, openAuth, notify }) {
           >
             상품문의
           </button>{' '}
-          <Link className="pf-plain-button" to="/contact/">
-            1:1 문의
+          <Link className="pf-plain-button" to="/apply/">
+            신청서 작성
           </Link>
           <p className="pf-empty">등록된 문의가 없습니다.</p>
         </section>

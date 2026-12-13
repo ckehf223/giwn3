@@ -1,4 +1,23 @@
 const paths = {
+  instagram: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+    </>
+  ),
+  application: (
+    <>
+      <path d="M14 3H5v18h14V8l-5-5Z" />
+      <path d="M14 3v5h5M8 12h8M8 16h6" />
+    </>
+  ),
+  object: (
+    <>
+      <path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z" />
+      <path d="m3 8 9 5 9-5M12 13v8" />
+    </>
+  ),
   home: (
     <>
       <path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z" />

@@ -28,11 +28,10 @@ src/
   App.jsx                   페이지 경로, 장바구니와 모달 상태
   pages/
     HomePage.jsx            메인
-    AboutPage.jsx           소개
-    StorePage.jsx           Shop
+    StorePage.jsx           Object
     ProductPage.jsx         상품 상세
     CartPage.jsx            장바구니
-    ContactPage.jsx         문의 폼
+    ApplicationPage.jsx     신청서 기본 화면
     BoardPage.jsx           Notice / Q&A / Exhibition
     ArchivePage.jsx         작업 이미지
   components/
@@ -65,9 +64,11 @@ public/assets/              원본 이미지·글꼴·크레딧
 ## 메뉴와 경로
 
 - PC 내부 페이지의 GIWN 로고는 검정색이며 누르면 메인으로 돌아갑니다. 메인의 로고는 흰색입니다.
-- 모바일 상단에 Home / About / Shop / Balance / Package / Review / Contact 아이콘을 항상 표시합니다. 로고로도 메인으로 돌아갑니다.
-- Balance의 작업 연도와 Contact의 Notice / Q&A / Exhibition / Contact는 해당 페이지의 상단 보조 메뉴로 이동합니다.
-- 기존 `/artist`, `/store`, `/23`, `/27`, `/26`, `/notice`, `/qna`, `/exhibition`, `/contact`, `/work-201902`, `/work-201802`, `/shop/?idx=1`, `/shop_cart`를 유지합니다.
+- PC 주 메뉴는 Object / Balance / Package / Review, 모바일은 Home을 포함한 다섯 개 아이콘으로 구성합니다. About과 Contact 탭은 표시하지 않습니다.
+- 모바일 홈 사진은 상단 네비게이션 아래에서 시작하며, 화면 선택 링크로 이동한 사진도 네비게이션 아래에 맞춥니다.
+- 상단 계정·장바구니 링크는 Instagram과 신청서 아이콘으로 변경했습니다. Instagram은 `@giwn.object`, 신청서는 `/apply/`로 연결합니다. 공통 Instagram 주소는 `src/links.mjs`에서 관리합니다.
+- Balance의 작업 연도와 기존 Notice / Q&A / Exhibition은 해당 페이지의 상단 보조 메뉴로 이동합니다.
+- 기존 `/store`, `/23`, `/27`, `/26`, `/notice`, `/qna`, `/exhibition`, `/work-201902`, `/work-201802`, `/shop/?idx=1`, `/shop_cart`를 유지합니다. 삭제한 About의 `/artist/`는 메인으로, `/contact/`는 `/apply/`로 연결합니다. 메인의 Balance 버튼은 `/23/`으로 이동합니다.
 - `/21`은 `/notice/`, `/shop_view/`는 `/shop/`으로 연결됩니다. 직접 방문·새로 고침을 지원하는 Netlify React 경로 fallback을 포함합니다.
 
 ## 로딩과 캐시
@@ -108,12 +109,12 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-빌드 검사는 원본 체크섬, 최적화 이미지·글꼴·번들과 캐시를 검사합니다. 단위 테스트는 장바구니 변조 방지·옵션 병합·수량 제한·합계를 확인합니다. 브라우저 테스트는 PC 1440px, 모바일 390px·320px에서 메뉴·홈 복귀·직접 URL·장바구니·갤러리·회원 화면·이미지와 가로 넘침을 확인합니다.
+빌드 검사는 원본 체크섬, 최적화 이미지·글꼴·번들과 캐시를 검사합니다. 단위 테스트는 장바구니 변조 방지·옵션 병합·수량 제한·합계를 확인합니다. 브라우저 테스트는 PC 1440px, 모바일 390px·320px에서 메뉴·홈 복귀·직접 URL·장바구니·갤러리·신청서·모바일 사진 위치·이미지와 가로 넘침을 확인합니다.
 
 ## 현재 범위와 이후 연동
 
-기존 상품 옵션·장바구니·공유·갤러리와 회원 화면의 로컬 동작을 유지합니다. 장바구니는 같은 브라우저의 저장소를 사용합니다. Contact는 미리보기이며 실제 제출은 안내만 표시합니다. 인증·회원가입·문의 저장·주문·결제 서버 처리는 아직 연결하지 않았습니다.
+기존 상품 상세 안의 옵션·장바구니·공유·갤러리와 회원 화면의 로컬 동작을 유지합니다. 상품 상세의 장바구니는 같은 브라우저의 저장소를 사용하며 상단에서는 노출하지 않습니다. 인증·회원가입·신청 저장·주문·결제 서버 처리는 아직 연결하지 않았습니다.
 
-추후 여백 홈페이지처럼 **신청서를 SMOA 웹으로 보내는 용도**를 예정하고 있습니다. 이번 변경에는 신청서나 SMOA API 연동을 구현하지 않았습니다. 이후 신청 페이지와 제출 API를 연결할 수 있습니다.
+`/apply/`에 신청서의 대략적인 구조를 구성했습니다. 기본 정보(이름·연락처·이메일), 신청 정보(분야·내용·추가 요청사항)를 표시합니다. 세부 항목은 확정 전이며 제출 버튼은 준비 중 상태입니다. 입력은 서버나 브라우저 저장소에 저장하지 않습니다. 추후 여백 홈페이지처럼 **신청서를 SMOA 웹으로 보내는 용도**를 예정하고 있으며, 이번에는 SMOA API를 연결하지 않았습니다.
 
 원본의 빈 Balance / Package / Review 본문, 도자기 샘플 상품과 컬렉션 링크, 템플릿 연락처, 사진 크레딧과 푸터 문구는 보존합니다. 푸터 약관 링크는 원본 사이트를 가리킵니다.

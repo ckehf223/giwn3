@@ -161,7 +161,8 @@
 
 @media (max-width: 991px) {
   .home-page .home-panels .hero-panel {
-    padding-top: 47px;
+    height: calc(100svh - var(--header-height));
+    padding-top: 0;
   }
 
   .home-page .home-desktop-content {

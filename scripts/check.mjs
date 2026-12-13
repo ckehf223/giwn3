@@ -39,9 +39,9 @@ const config = await read('netlify.toml');
 assert.match(config, /from = "\/\*"\s+to = "\/index.html"\s+status = 200/);
 assert.match(config, /max-age=31536000, immutable/);
 assert.match(config, /max-age=0, must-revalidate/);
-const contact = await read('src/pages/ContactPage.jsx');
-assert.match(contact, /data-ui-only="true"/);
-assert.doesNotMatch(contact, /data-netlify|fetch\(/);
+const application = await read('src/pages/ApplicationPage.jsx');
+assert.match(application, /data-ui-only="true"/);
+assert.doesNotMatch(application, /data-netlify|fetch\(/);
 for (const name of (await readdir(path.join(root, 'dist/static'))).filter((name) =>
   name.endsWith('.css'),
 )) {
@@ -55,5 +55,5 @@ for (const name of (await readdir(path.join(root, 'dist/static'))).filter((name)
     await access(path.join(root, 'dist', match[1]));
 }
 console.log(
-  `Checked ${originals.assets.length} original assets, ${Object.keys(images).length} optimized images, React bundles, fonts, routes, cache rules and contact preview.`,
+  `Checked ${originals.assets.length} original assets, ${Object.keys(images).length} optimized images, React bundles, fonts, routes, cache rules and application preview.`,
 );

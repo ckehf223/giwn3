@@ -77,7 +77,7 @@ export const desktopCopy = [
       <br />
     </p>
     <p>
-      <Link className="home-hero-button" to="/artist/">
+      <Link className="home-hero-button" to="/23/">
         &#160;Balance — GIWN&#160;
       </Link>
     </p>
@@ -260,7 +260,7 @@ export const mobileCopy = [
       <br />
     </p>
     <p>
-      <Link className="home-hero-button" to="/artist/">
+      <Link className="home-hero-button" to="/23/">
         <span style={{ fontSize: '12px' }}>Balance — GIWN</span>
       </Link>
     </p>

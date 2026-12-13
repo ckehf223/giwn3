@@ -7,11 +7,10 @@ import HomePage from './pages/HomePage';
 import { CART_KEY, normalizeCart } from './cart.mjs';
 import data from './site-data.json';
 
-const AboutPage = lazy(() => import('./pages/AboutPage'));
 const StorePage = lazy(() => import('./pages/StorePage'));
 const ProductPage = lazy(() => import('./pages/ProductPage'));
 const CartPage = lazy(() => import('./pages/CartPage'));
-const ContactPage = lazy(() => import('./pages/ContactPage'));
+const ApplicationPage = lazy(() => import('./pages/ApplicationPage'));
 const BoardPage = lazy(() => import('./pages/BoardPage'));
 const ArchivePage = lazy(() => import('./pages/ArchivePage'));
 const AuthDialog = lazy(() => import('./components/AuthDialog'));
@@ -62,7 +61,7 @@ export default function App() {
       history.scrollRestoration = restoration;
     };
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('home-page', isHome);
     document.documentElement.classList.toggle('home-scroll', isHome);
   }, [isHome]);
@@ -105,12 +104,11 @@ export default function App() {
     };
   }, [location.key, location.hash, navigationType]);
   const names = {
-    '/artist/': 'About',
-    '/store/': 'Shop',
+    '/store/': 'Object',
     '/23/': 'Balance',
     '/27/': 'Package',
     '/26/': 'Review',
-    '/contact/': 'Contact',
+    '/apply/': '신청서',
     '/notice/': 'Notice',
     '/qna/': 'Q&A',
     '/exhibition/': 'Exhibition',
@@ -122,7 +120,7 @@ export default function App() {
   return (
     <>
       <title>{title === 'GIWN' ? 'GIWN' : `${title} — GIWN`}</title>
-      <Header count={cart.reduce((sum, item) => sum + item.quantity, 0)} openAuth={setAuth} />
+      <Header />
       <div id="page-content">
         <Suspense
           fallback={
@@ -133,7 +131,7 @@ export default function App() {
         >
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/artist" element={<AboutPage />} />
+            <Route path="/artist" element={<Navigate replace to="/" />} />
             <Route path="/store" element={<StorePage />} />
             <Route
               path="/shop"
@@ -156,7 +154,8 @@ export default function App() {
                 <CartPage cart={cart} saveCart={saveCart} openAuth={setAuth} notify={notify} />
               }
             />
-            <Route path="/contact" element={<ContactPage notify={notify} />} />
+            <Route path="/apply" element={<ApplicationPage />} />
+            <Route path="/contact" element={<Navigate replace to="/apply/" />} />
             <Route path="/21" element={<Navigate replace to="/notice/" />} />
             {['notice', 'qna', 'exhibition'].map((kind) => (
               <Route
