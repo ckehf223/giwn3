@@ -91,7 +91,8 @@ GIWN은 여백과 별도 프로젝트로 관리합니다. GitHub `ckehf223/giwn3
 
 - `scripts/prepare-pages.mjs`가 Pages 빌드에만 `cloudflare/_redirects`와 `cloudflare/_headers`를 복사합니다. 빌드 검사와 단위 테스트가 실패하면 배포를 중단합니다.
 - React Router의 직접 방문과 새로고침에는 Pages의 기본 SPA 처리를 사용합니다. `dist/404.html`을 루트에 추가하면 이 처리가 꺼집니다.
-- `pages.dev` 주소는 검색에서 제외합니다. 대표 주소는 `https://giwn.co.kr/`입니다. 도메인 등록과 갱신은 호스팅케이알에서 관리합니다.
+- 대표 주소는 `https://giwn.co.kr/`입니다. 도메인 등록과 갱신은 호스팅케이알에서, DNS는 Cloudflare에서 관리합니다. 루트와 `www` 모두 Pages 프로젝트 `giwn`의 `giwn.pages.dev`를 가리킵니다. `pages.dev` 주소는 검색에서 제외합니다.
+- Cloudflare의 단일 리디렉션 규칙 `GIWN - HTTPS and preferred domain`은 HTTP와 `www` 요청을 HTTPS 대표 주소로 301 이동합니다. 경로와 쿼리 문자열은 유지하고, 인증용 `/.well-known/`은 제외합니다.
 - 배포 확인 시 PowerShell에서 `$env:GIWN_TEST_URL`에 확인할 사이트의 HTTPS 주소를 지정한 뒤 `npm run test:browser`를 실행합니다. 환경 변수를 생략하면 로컬 빌드를 검사합니다. 신청서 검사는 데이터를 전송하지 않습니다.
 
 ## Netlify

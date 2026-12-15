@@ -144,7 +144,14 @@ test('gallery navigation, closing, and return to home', async ({ page }) => {
 test('application preview opens from the header without sending data', async ({ page }) => {
   const posts = [];
   page.on('request', (request) => {
-    if (request.method() === 'POST') posts.push(request.url());
+    if (request.method() !== 'POST') return;
+    // Cloudflare reports page timings on the custom domain, including SPA navigations.
+    const url = new URL(request.url());
+    if (url.origin === 'https://giwn.co.kr' && url.pathname === '/cdn-cgi/rum') {
+      const payload = request.postData() || '';
+      if (!/010-0000-0000|preview(@|%40)example\.com|테스트|신청서 화면 확인|추가 항목 확인/.test(payload)) return;
+    }
+    posts.push(request.url());
   });
   await page.goto('/');
   await page.locator('.header-actions').getByRole('link', { name: '신청서', exact: true }).click();
@@ -208,10 +215,13 @@ test('carousel loops and browser back restores the previous page', async ({ page
   await expect(page.locator('.store-carousel-track')).not.toHaveAttribute('data-transition', 'off');
   await page.evaluate(() => scrollTo(0, 1500));
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1400);
-  await page
+  const packageLink = page
     .locator(info.project.name === 'desktop' ? '.desktop-nav' : '.mobile-page-nav')
-    .getByRole('link', { name: 'Package', exact: true })
-    .click();
+    .getByRole('link', { name: 'Package', exact: true });
+  // Locator clicks can scroll the sticky header into view, changing the position under test.
+  await expect(packageLink).toBeInViewport();
+  const box = await packageLink.boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(page).toHaveURL(/\/27\/$/);
   await expect(page.locator('main[aria-label="Package"]')).toBeAttached();
   await page.goBack();
