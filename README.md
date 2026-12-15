@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-빌드 전 이미지와 글꼴을 자동 최적화합니다. 원본은 `public/assets/`에 보관하고 생성 파일은 Git에 넣지 않습니다. Netlify에서도 같은 과정을 실행합니다.
+빌드 전 이미지와 글꼴을 자동 최적화합니다. 원본은 `public/assets/`에 보관하고 생성 파일은 Git에 넣지 않습니다. Cloudflare Pages와 Netlify에서도 같은 과정을 실행합니다.
 
 ## 코드 구조
 
@@ -84,6 +84,15 @@ public/assets/              원본 이미지·글꼴·크레딧
 2026-12-12 비교: 원본 이미지 합계 30.40MB → 960px 기본 변환본 합계 5.53MB(약 82% 감소). 전체 자산 용량 비교이며 페이지별 초기 다운로드와 로딩 시간은 기기·화면·통신 상태에 따라 달라집니다.
 
 같은 날 Chromium 390×844, 다운로드 5Mbps·지연 80ms의 로컬 1회 비교에서 메인 초기 리소스 전송량은 16.68MB → 0.78MB, About에서 홈으로 돌아와 메인 이미지가 표시될 때까지는 25.7초 → 0.05초였습니다. 이는 로컬 측정이며 운영 서버·실제 기기의 속도를 보장하는 수치는 아닙니다.
+
+## Cloudflare Pages
+
+GIWN은 여백과 별도 프로젝트로 관리합니다. GitHub `ckehf223/giwn3`의 `main` 브랜치를 연결하고, 저장소 루트에서 Node.js 22.12 이상으로 `npm run build:pages`를 실행합니다. 배포 디렉터리는 `dist`입니다. 현재 신청서에는 API나 비밀 값이 필요하지 않습니다.
+
+- `scripts/prepare-pages.mjs`가 Pages 빌드에만 `cloudflare/_redirects`와 `cloudflare/_headers`를 복사합니다. 빌드 검사와 단위 테스트가 실패하면 배포를 중단합니다.
+- React Router의 직접 방문과 새로고침에는 Pages의 기본 SPA 처리를 사용합니다. `dist/404.html`을 루트에 추가하면 이 처리가 꺼집니다.
+- `pages.dev` 주소는 검색에서 제외합니다. 대표 주소는 `https://giwn.co.kr/`입니다. 도메인 등록과 갱신은 호스팅케이알에서 관리합니다.
+- 배포 확인 시 PowerShell에서 `$env:GIWN_TEST_URL`에 확인할 사이트의 HTTPS 주소를 지정한 뒤 `npm run test:browser`를 실행합니다. 환경 변수를 생략하면 로컬 빌드를 검사합니다. 신청서 검사는 데이터를 전송하지 않습니다.
 
 ## Netlify
 

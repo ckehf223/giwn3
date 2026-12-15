@@ -1,10 +1,13 @@
 import { defineConfig } from '@playwright/test';
 
+const externalURL = process.env.GIWN_TEST_URL?.trim();
+const baseURL = externalURL || 'http://127.0.0.1:4173';
+
 export default defineConfig({
   testDir: './test/browser',
-  timeout: 45000,
+  timeout: externalURL ? 90000 : 45000,
   workers: 2,
-  use: { baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure' },
+  use: { baseURL, trace: 'retain-on-failure' },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
     {
@@ -16,9 +19,9 @@ export default defineConfig({
       use: { viewport: { width: 320, height: 740 }, isMobile: true, hasTouch: true },
     },
   ],
-  webServer: {
+  webServer: externalURL ? undefined : {
     command: 'node test/serve-built.mjs',
-    url: 'http://127.0.0.1:4173',
+    url: baseURL,
     reuseExistingServer: !process.env.CI,
   },
 });

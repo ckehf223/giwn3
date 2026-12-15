@@ -5,6 +5,9 @@ dist/
 .env.*
 !.env.example
 .netlify/
+.wrangler/
+.dev.vars
+.dev.vars.*
 test-results/
 playwright-report/
 .cache/

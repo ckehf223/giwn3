@@ -13,6 +13,7 @@
     "start": "npm run dev",
     "prebuild": "node scripts/optimize-images.mjs && node scripts/optimize-fonts.mjs",
     "build": "vite build",
+    "build:pages": "npm run build && node scripts/prepare-pages.mjs && npm run check && npm test",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "check": "node scripts/check.mjs",
     "test": "node --test test/*.test.mjs",

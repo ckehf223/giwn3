@@ -224,9 +224,20 @@ test('direct URLs, legacy redirect, missing page and HTTP image cache', async ({
   request,
 }) => {
   await page.goto('/artist/');
-  await expect(page).toHaveURL('http://127.0.0.1:4173/');
+  await expect(page).toHaveURL('/');
   await expect(page.locator('.hero-panel').first()).toBeVisible();
   await expect(page.locator('a[href="/artist/"]')).toHaveCount(0);
+  // React can also navigate these paths, so verify the HTTP redirects first.
+  for (const [from, to] of [
+    ['/21', '/notice/'],
+    ['/shop_view/?idx=5', '/shop/?idx=5'],
+  ]) {
+    const response = await request.get(from, { maxRedirects: 0 });
+    expect(response.status(), from).toBe(301);
+    expect(new URL(response.headers().location, response.url()).href, from).toBe(
+      new URL(to, response.url()).href,
+    );
+  }
   await page.goto('/21');
   await expect(page.getByRole('heading', { name: 'Notice', exact: true })).toBeVisible();
   await page.goto('/shop_view/?idx=5');

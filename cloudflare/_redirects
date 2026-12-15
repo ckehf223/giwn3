@@ -1,0 +1,4 @@
+/21 /notice/ 301
+/21/ /notice/ 301
+/shop_view /shop/ 301
+/shop_view/* /shop/:splat 301
