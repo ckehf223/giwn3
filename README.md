@@ -87,8 +87,9 @@ public/assets/              원본 이미지·글꼴·크레딧
 
 ## Cloudflare Pages
 
-GIWN은 여백과 별도 프로젝트로 관리합니다. GitHub `ckehf223/giwn3`의 `main` 브랜치를 연결하고, 저장소 루트에서 Node.js 22.12 이상으로 `npm run build:pages`를 실행합니다. 배포 디렉터리는 `dist`입니다. 현재 신청서에는 API나 비밀 값이 필요하지 않습니다.
+GIWN은 여백과 별도 프로젝트로 관리합니다. GitHub `ckehf223/giwn3`의 `main` 브랜치에 변경 사항을 푸시하면 Cloudflare Pages가 저장소 루트에서 Node.js 22.12 이상으로 `npm run build:pages`를 실행합니다. 배포 디렉터리는 `dist`입니다. 현재 신청서에는 API나 비밀 값이 필요하지 않습니다.
 
+- 푸시 후 배포가 시작되지 않으면 [저장소의 GitHub Apps](https://github.com/ckehf223/giwn3/settings/installations)에 `Cloudflare Workers and Pages`가 있는지, Pages에서 `main` 자동 배포가 켜져 있는지 확인합니다.
 - `scripts/prepare-pages.mjs`가 Pages 빌드에만 `cloudflare/_redirects`와 `cloudflare/_headers`를 복사합니다. 빌드 검사와 단위 테스트가 실패하면 배포를 중단합니다.
 - React Router의 직접 방문과 새로고침에는 Pages의 기본 SPA 처리를 사용합니다. `dist/404.html`을 루트에 추가하면 이 처리가 꺼집니다.
 - 대표 주소는 `https://giwn.co.kr/`입니다. 도메인 등록과 갱신은 호스팅케이알에서, DNS는 Cloudflare에서 관리합니다. 루트와 `www` 모두 Pages 프로젝트 `giwn`의 `giwn.pages.dev`를 가리킵니다. `pages.dev` 주소는 검색에서 제외합니다.
