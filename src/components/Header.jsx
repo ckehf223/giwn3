@@ -94,11 +94,11 @@ export default function Header() {
             </a>
             <Link
               to="/apply/"
-              aria-label="신청서"
+              aria-label="Apply 신청서"
               aria-current={pathname === '/apply/' ? 'page' : undefined}
             >
               <Icon name="application" />
-              <span>신청서</span>
+              <span>Apply</span>
             </Link>
           </div>
         </div>

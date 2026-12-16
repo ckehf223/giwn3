@@ -1,19 +1,69 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Dialog from './Dialog';
 import Icon from './Icon';
-import Image from './Image';
+import Image, { imageProps } from './Image';
 
 export default function GalleryDialog({ items, initialIndex, onClose }) {
-  const [index, setIndex] = useState(initialIndex);
+  const [requested, setRequested] = useState({ index: initialIndex, id: 0 });
+  const requestedRef = useRef(requested);
+  const sequence = useRef(0);
+  const [shown, setShown] = useState(null);
+  const [errorId, setErrorId] = useState(null);
   const [zoom, setZoom] = useState(false);
+  const stage = useRef(null);
   const start = useRef(null);
   const swiped = useRef(false);
   const ownsFullscreen = useRef(false);
+  const index = shown?.index ?? initialIndex;
   const item = items[index];
-  function show(direction) {
-    setIndex((value) => (value + direction + items.length) % items.length);
+  const loading = shown?.id !== requested.id && errorId !== requested.id;
+  const failed = errorId === requested.id;
+  const slides = shown && shown.id !== requested.id ? [shown, requested] : [requested];
+  function select(target, retry = false) {
+    // Keep every input, including clicks made while another image is decoding.
+    const next = !retry && shown?.index === target
+      ? shown
+      : { index: target, id: ++sequence.current };
+    requestedRef.current = next;
+    setRequested(next);
+    setErrorId(null);
     setZoom(false);
   }
+  function show(direction) {
+    select((requestedRef.current.index + direction + items.length) % items.length);
+  }
+  async function loaded(slide, image) {
+    if (requestedRef.current.id !== slide.id) return;
+    try {
+      await image.decode?.();
+      if (requestedRef.current.id !== slide.id || !image.isConnected) return;
+      if (!image.complete || !image.naturalWidth) throw new Error('Image is unavailable');
+      // The decoded image stays mounted when promoted to the visible slide.
+      // Its caption and counter change in this same React update.
+      setShown(slide);
+      setErrorId(null);
+    } catch {
+      if (requestedRef.current.id === slide.id && image.isConnected) setErrorId(slide.id);
+    }
+  }
+  useLayoutEffect(() => {
+    stage.current.scrollTop = 0;
+    stage.current.scrollLeft = 0;
+  }, [shown?.id, zoom]);
+  useEffect(() => {
+    if (!shown) return;
+    for (const direction of [-1, 1]) {
+      const next = items[(shown.index + direction + items.length) % items.length];
+      const props = imageProps(next.fullImage);
+      const image = new window.Image();
+      image.decoding = 'async';
+      image.fetchPriority = 'low';
+      image.sizes = '100vw';
+      if (props.srcSet) image.srcset = props.srcSet;
+      image.src = props.src;
+      image.decode?.().catch(() => {});
+    }
+  }, [shown, items]);
   useEffect(
     () => () => {
       if (ownsFullscreen.current && document.fullscreenElement)
@@ -55,6 +105,7 @@ export default function GalleryDialog({ items, initialIndex, onClose }) {
           type="button"
           aria-label={zoom ? '축소' : '확대'}
           aria-pressed={zoom}
+          disabled={loading || failed || !shown}
           onClick={() => setZoom(!zoom)}
         >
           <Icon name="zoom" />
@@ -72,36 +123,70 @@ export default function GalleryDialog({ items, initialIndex, onClose }) {
         </button>
       </div>
       <div
+        ref={stage}
         className="source-gallery-stage"
+        aria-busy={loading}
+        data-requested-index={requested.index + 1}
         onPointerDown={(e) => {
+          if (!e.isPrimary || e.button !== 0 || zoom || e.target.closest('button')) return;
           swiped.current = false;
-          start.current = { x: e.clientX, y: e.clientY };
+          start.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+          try { e.target.setPointerCapture?.(e.pointerId); } catch { /* Pointer may already be canceled. */ }
         }}
         onPointerUp={(e) => {
-          if (!start.current || zoom) return;
-          const x = e.clientX - start.current.x,
-            y = e.clientY - start.current.y;
+          const origin = start.current;
+          start.current = null;
+          if (!origin || origin.id !== e.pointerId || zoom) return;
+          const x = e.clientX - origin.x,
+            y = e.clientY - origin.y;
           if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) {
             swiped.current = true;
             show(x < 0 ? 1 : -1);
           }
-          start.current = null;
         }}
+        onPointerCancel={() => { start.current = null; }}
+        onLostPointerCapture={() => { start.current = null; }}
         onClick={(e) => {
+          if (swiped.current) return;
           if (e.target === e.currentTarget) onClose();
         }}
       >
-        <Image
-          className="source-gallery-image"
-          src={item.fullImage}
-          alt={item.title}
-          loading="eager"
-          sizes={zoom ? '1600px' : '100vw'}
-          draggable="false"
-          onClick={() => {
-            if (!swiped.current) setZoom(!zoom);
-          }}
-        />
+        {slides.map((slide) => {
+          const visible = shown?.id === slide.id;
+          return (
+            <Image
+              key={slide.id}
+              className={`source-gallery-image ${visible ? 'is-current' : 'is-pending'}`}
+              src={items[slide.index].fullImage}
+              alt={items[slide.index].title}
+              aria-hidden={!visible}
+              data-gallery-index={slide.index + 1}
+              loading="eager"
+              sizes={zoom ? '1600px' : '100vw'}
+              draggable="false"
+              onLoad={(e) => loaded(slide, e.currentTarget)}
+              onError={() => {
+                if (requestedRef.current.id === slide.id) setErrorId(slide.id);
+              }}
+              onClick={() => {
+                if (!swiped.current && visible && !loading && !failed) setZoom((value) => !value);
+              }}
+            />
+          );
+        })}
+        {loading && (
+          <div className="source-gallery-message" role="status">
+            사진을 불러오는 중입니다.
+          </div>
+        )}
+        {failed && (
+          <div className="source-gallery-message is-error" role="status">
+            <p>사진을 불러오지 못했습니다.</p>
+            <button type="button" onClick={() => select(requestedRef.current.index, true)}>
+              다시 시도
+            </button>
+          </div>
+        )}
       </div>
       <button
         className="source-gallery-arrow source-gallery-previous"

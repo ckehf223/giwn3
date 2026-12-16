@@ -361,9 +361,42 @@
   transform-origin: center;
   cursor: zoom-in;
 }
+.source-gallery-image.is-pending {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+.source-gallery-message {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 20px;
+  max-width: calc(100% - 90px);
+  border-radius: 4px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.8);
+  font: 13px/1.6 Arial, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+.source-gallery-message p {
+  margin: 0 0 8px;
+}
+.source-gallery-message button {
+  border: 1px solid #aaa;
+  padding: 6px 12px;
+  border-radius: 3px;
+  color: #fff;
+  pointer-events: auto;
+}
+.source-gallery-tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
 .source-gallery-dialog.is-zoomed .source-gallery-stage {
   display: block;
   text-align: center;
+  touch-action: pan-x pan-y;
 }
 .source-gallery-dialog.is-zoomed .source-gallery-image {
   display: inline-block;

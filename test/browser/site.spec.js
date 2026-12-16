@@ -14,6 +14,8 @@ test('page navigation keeps the document and provides visible home access', asyn
   const nav = page.locator(info.project.name === 'desktop' ? '.desktop-nav' : '.mobile-page-nav');
   await expect(page.locator('.site-header').getByRole('link', { name: /^(About|Contact|Shop)$/ })).toHaveCount(0);
   await expect(page.locator('.header-actions').getByRole('link', { name: '인스타그램 @giwn.object (새 창)' })).toHaveAttribute('href', 'https://www.instagram.com/giwn.object/');
+  if (info.project.name === 'desktop')
+    await expect(page.locator('.header-actions a[href="/apply/"]')).toHaveText('Apply');
   for (const [name, path] of [
     ['Object', '/store/'],
     ['Balance', '/23/'],
@@ -155,7 +157,7 @@ test('application preview opens from the header without sending data', async ({ 
     posts.push(request.url());
   });
   await page.goto('/');
-  await page.locator('.header-actions').getByRole('link', { name: '신청서', exact: true }).click();
+  await page.locator('.header-actions').getByRole('link', { name: 'Apply 신청서', exact: true }).click();
   await expect(page).toHaveURL(/\/apply\/$/);
   await expect(page).toHaveTitle('신청서 — GIWN');
   await expect(page.getByRole('heading', { name: '신청서', exact: true })).toBeVisible();
@@ -191,7 +193,7 @@ test('mobile hero images begin below the navigation on entry and panel links', a
       return bounds.y;
     }, name).toBeCloseTo(headerBounds.height, 0);
   }
-  await page.locator('.header-actions').getByRole('link', { name: '신청서', exact: true }).click();
+  await page.locator('.header-actions').getByRole('link', { name: 'Apply 신청서', exact: true }).click();
   await expect(page.locator('.application-page')).toBeVisible();
   await page.getByRole('link', { name: 'GIWN 홈' }).click();
   await expect.poll(async () => (await firstImage.boundingBox()).y).toBeCloseTo(headerBounds.height, 0);
