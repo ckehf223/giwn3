@@ -17,6 +17,7 @@
   box-sizing: border-box;
 }
 html {
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
 }
@@ -1729,11 +1730,7 @@ select {
   border: 0 !important;
 }
 html.home-scroll {
-  scrollbar-width: none;
   scroll-padding-top: 0;
-}
-html.home-scroll::-webkit-scrollbar {
-  display: none;
 }
 .about-page {
   max-width: 610px;

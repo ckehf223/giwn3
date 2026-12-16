@@ -51,7 +51,7 @@ export default function Header() {
             aria-label="GIWN 홈"
           >
             <img
-              src={isHome ? '/assets/giwn-logo.png' : '/assets/giwn-logo-inner.png'}
+              src="/assets/giwn-logo.png"
               alt="GIWN"
               width="153"
               height="69"

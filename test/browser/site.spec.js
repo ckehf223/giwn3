@@ -74,7 +74,8 @@ test('responsive pages, optimized images and no horizontal overflow', async ({ p
         /[1-9]\d{2}/,
       );
       const card = await page.locator('.store-carousel-card[data-center="on"]').boundingBox();
-      expect(card.x + card.width / 2).toBeCloseTo(page.viewportSize().width / 2, 0);
+      const carousel = await page.locator('.store-carousel').boundingBox();
+      expect(card.x + card.width / 2).toBeCloseTo(carousel.x + carousel.width / 2, 0);
     }
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(overflow, path).toBeLessThanOrEqual(1);

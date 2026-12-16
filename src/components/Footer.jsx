@@ -50,13 +50,8 @@ export default function Footer() {
         </div>
         <div className="mobile-footer-widget mobile-footer-legal">
           <p>
-            <a href="https://giwn3.imweb.me/?mode=policy">Terms of Use</a> ㅣ{' '}
-            <a href="https://giwn3.imweb.me/?mode=privacy">Privacy</a>
-          </p>
-          <p className="mobile-footer-hosting">
-            <a href="https://imweb.me/" target="_blank" rel="noopener noreferrer">
-              Hosting by Imweb
-            </a>
+            <Link to="/terms/">Terms of Use</Link> ㅣ{' '}
+            <Link to="/privacy/">Privacy</Link>
           </p>
         </div>
         <div className="mobile-footer-spacer footer-spacer-bottom" aria-hidden="true"></div>
@@ -74,17 +69,16 @@ export default function Footer() {
               <div className="footer-policy">
                 <ul>
                   <li>
-                    <a href="https://giwn3.imweb.me/?mode=policy">이용약관</a>
+                    <Link to="/terms/">이용약관</Link>
                   </li>
                   <li className="footer-privacy">
-                    <a href="https://giwn3.imweb.me/?mode=privacy">개인정보처리방침</a>
+                    <Link to="/privacy/">개인정보처리방침</Link>
                   </li>
                 </ul>
               </div>
               <div className="footer-company">
                 <p>
                   <span>대표자 이메일: tlsduds2144@gmail.com</span>
-                  <span>호스팅 제공자: (주)아임웹</span>
                 </p>
               </div>
             </div>

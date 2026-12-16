@@ -12,7 +12,7 @@ async function readText(directory) {
   for (const file of await readdir(directory, { withFileTypes: true })) {
     const filename = path.join(directory, file.name);
     if (file.isDirectory()) text += await readText(filename);
-    else if (/\.(jsx|json|mjs)$/.test(file.name) && file.name !== 'image-manifest.json')
+    else if (/\.(jsx|json|mjs|html)$/.test(file.name) && file.name !== 'image-manifest.json')
       text += await readFile(filename, 'utf8');
   }
   return text;

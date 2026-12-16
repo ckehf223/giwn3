@@ -13,6 +13,7 @@ const CartPage = lazy(() => import('./pages/CartPage'));
 const ApplicationPage = lazy(() => import('./pages/ApplicationPage'));
 const BoardPage = lazy(() => import('./pages/BoardPage'));
 const ArchivePage = lazy(() => import('./pages/ArchivePage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
 const AuthDialog = lazy(() => import('./components/AuthDialog'));
 
 function readCart() {
@@ -27,6 +28,7 @@ export default function App() {
   const location = useLocation();
   const navigationType = useNavigationType();
   const isHome = location.pathname === '/';
+  const legalMode = new URLSearchParams(location.search).get('mode');
   const [cart, setCart] = useState(readCart);
   const [message, setMessage] = useState('');
   const [auth, setAuth] = useState(null);
@@ -113,6 +115,8 @@ export default function App() {
     '/qna/': 'Q&A',
     '/exhibition/': 'Exhibition',
     '/shop_cart/': '장바구니',
+    '/terms/': '이용약관',
+    '/privacy/': '개인정보처리방침',
   };
   const title =
     names[location.pathname.replace(/\/?$/, '/')] ||
@@ -130,7 +134,13 @@ export default function App() {
           }
         >
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={
+              legalMode === 'policy' || legalMode === 'privacy'
+                ? <Navigate replace to={legalMode === 'policy' ? '/terms/' : '/privacy/'} />
+                : <HomePage />
+            } />
+            <Route path="/terms" element={<LegalPage kind="terms" />} />
+            <Route path="/privacy" element={<LegalPage kind="privacy" />} />
             <Route path="/artist" element={<Navigate replace to="/" />} />
             <Route path="/store" element={<StorePage />} />
             <Route

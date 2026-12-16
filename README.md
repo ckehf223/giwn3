@@ -87,6 +87,8 @@ public/assets/              원본 이미지·글꼴·크레딧
 
 ## Cloudflare Pages
 
+2026-12-16에 푸터의 약관 링크를 내부 경로 `/terms/`, `/privacy/`로 옮기고 호스팅 제공자 표기를 제거했습니다. 기존 `?mode=policy`, `?mode=privacy` 주소도 내부 문서로 이동합니다. 이용약관은 기존 `src/data/policies.json`의 첫 문서이며, 개인정보처리방침 전문은 `src/data/privacy-policy.html`입니다. 개인정보처리방침은 이전 사이트의 원문을 이관했으며, 예시 업체·연락처·시행일과 아임웹 위탁 문구를 현재 운영에 맞게 개정하는 작업은 별도로 남아 있습니다.
+
 GIWN은 여백과 별도 프로젝트로 관리합니다. GitHub `ckehf223/giwn3`의 `main` 브랜치에 변경 사항을 푸시하면 Cloudflare Pages가 저장소 루트에서 Node.js 22.12 이상으로 `npm run build:pages`를 실행합니다. 배포 디렉터리는 `dist`입니다. 현재 신청서에는 API나 비밀 값이 필요하지 않습니다.
 
 - 푸시 후 배포가 시작되지 않으면 [저장소의 GitHub Apps](https://github.com/ckehf223/giwn3/settings/installations)에 `Cloudflare Workers and Pages`가 있는지, Pages에서 `main` 자동 배포가 켜져 있는지 확인합니다.
